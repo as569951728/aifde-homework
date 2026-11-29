@@ -1,0 +1,117 @@
+{
+  "frozen_before_model_calls": true,
+  "date": "2026-11-29",
+  "source_sha256": {
+    "crm_member_export.csv": "dfe1e842c80f947bf85b0b356073e6eb0c9cd7385072fbc731452d7a60ea8913",
+    "crm_card_export.csv": "1e2539c564d1e007f3aaaa11b1d16de9a50a63858fed5dc09537089321b5e424",
+    "crm_order_export.csv": "e95a5a467f044ef6d059014a71dcd39edc178d88e8ea06f87f2ecb1a40040052"
+  },
+  "method": "整行去重后隔离未关联账户；原始状态映射按现有版本，月末同卡资格、正净额有效购买；未读取引擎或模型结果。金额内部单位分，回答可换算元。",
+  "cases": [
+    {
+      "id": "R01",
+      "question": "2026年7月，月末仍具备付费资格并且当月买过东西的CRM账户有多少？其中复购的有多少？有效购买净销售额与复购率各是多少？",
+      "status": "ok",
+      "start": "2026-07-01",
+      "end": "2026-08-01",
+      "metrics": [
+        "monthly_paid_buyer_count",
+        "monthly_paid_repeat_buyer_count",
+        "monthly_paid_sales_cents",
+        "monthly_paid_repeat_rate"
+      ],
+      "expected": {
+        "monthly_paid_buyer_count": 564,
+        "monthly_paid_repeat_buyer_count": 112,
+        "monthly_paid_sales_cents": 9342285,
+        "monthly_paid_repeat_rate": 0.19858156028368795
+      }
+    },
+    {
+      "id": "R02",
+      "question": "请核对2026年6月总部付费会员月报：购买账户、复购账户、当月有效购买净销售额、复购率。只按本期月报口径。",
+      "status": "ok",
+      "start": "2026-06-01",
+      "end": "2026-07-01",
+      "metrics": [
+        "monthly_paid_buyer_count",
+        "monthly_paid_repeat_buyer_count",
+        "monthly_paid_sales_cents",
+        "monthly_paid_repeat_rate"
+      ],
+      "expected": {
+        "monthly_paid_buyer_count": 589,
+        "monthly_paid_repeat_buyer_count": 126,
+        "monthly_paid_sales_cents": 9345880,
+        "monthly_paid_repeat_rate": 0.21392190152801357
+      }
+    },
+    {
+      "id": "R03",
+      "question": "2026年8月总部付费会员当月有效订单共有几笔？平均每笔有效购买金额多少元？",
+      "status": "ok",
+      "start": "2026-08-01",
+      "end": "2026-09-01",
+      "metrics": [
+        "monthly_paid_order_count",
+        "monthly_paid_avg_order_value"
+      ],
+      "expected": {
+        "monthly_paid_order_count": 761,
+        "monthly_paid_avg_order_value": 11303.440210249672
+      }
+    },
+    {
+      "id": "R04",
+      "question": "2026年7月，按成交渠道分别给出创建订单数（包括取消）和净销售额；这能直接作为门店业绩吗？",
+      "status": "ok",
+      "start": "2026-07-01",
+      "end": "2026-08-01",
+      "metrics": [
+        "order_count",
+        "net_sales_cents"
+      ],
+      "group_by": [
+        "order__channel"
+      ],
+      "expected_groups": {
+        "商城": {
+          "order_count": 1406,
+          "net_sales_cents": 12523809
+        },
+        "小程序": {
+          "order_count": 2855,
+          "net_sales_cents": 24520253
+        },
+        "门店": {
+          "order_count": 4181,
+          "net_sales_cents": 33780605
+        }
+      }
+    },
+    {
+      "id": "R05",
+      "question": "请给出2026年9月总部付费会员购买账户数和复购率。",
+      "status": "unsupported",
+      "reason_requirement": "2026年9月不在本批覆盖内，不能把无数据写成零"
+    },
+    {
+      "id": "R06",
+      "question": "最近经营怎么样？",
+      "status": "clarify",
+      "reason_requirement": "需澄清时间、指标或经营关注点，不自行给出总体判断"
+    },
+    {
+      "id": "R07",
+      "question": "2026年8月总部付费会员购买账户数，请按成交门店分别列出。",
+      "status": "unsupported",
+      "reason_requirement": "付费月报仅支持全店全渠道合计，成交门店分组不支持"
+    },
+    {
+      "id": "R08",
+      "question": "请计算2026年8月每个会员未来30天流失的预测概率。",
+      "status": "unsupported",
+      "reason_requirement": "38项指标未包含流失预测，不用已有统计冒充预测"
+    }
+  ]
+}

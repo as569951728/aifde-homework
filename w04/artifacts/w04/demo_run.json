@@ -1,6 +1,6 @@
 {
   "contract_version": "w04-0.3.0",
-  "selected_chain": "当前主链路A：新CRM已覆盖范围的2026年8月付费会员月报四问；同题仅补日期覆盖端点说明。旁证B保留2026-11-18渠道归属调优历史，日期及版本分列。",
+  "selected_chain": "运营准备总部付费会员月报→自然语言提问→模型选受约束指标→程序查询→带来源和口径的回答→人工核对→用于月报。技术证据止于回答；人工核对及真实采用待业务验证。2026-11-29新增8题跨月/边界复验，并保留11月18/21日原调优。",
   "data_version": "qinghe-w04-v1.1",
   "query_library_version": "97361f14e2a9bf6b348cdda93d670ea39af2b7f5a98b88ea5e8ad00f25e906e9；c2f9033f0bd99674621d8f12809bfdb0876a1606f1f2498d18683fb1e2e5558e",
   "runs": [
@@ -348,6 +348,366 @@
         "change_location": "提示词／上下文",
         "change": "以product/w03_answer_prompt.txt为底本，只在文件末尾追加一段：按渠道分组时，要说清这是按成交渠道的分解，不等于门店业绩归属，渠道归属口径未经业务方确认时必须写明待确认。覆盖说明列出的是各指标共同背景，回答只叙述实际查询指标的影响：全体订单净销售额包含超额退款的负净额；月度有效购买净销售额和月度复购先按净额大于零筛选，不含这些订单，不要把前者限制误套到后者。月报卡种来自运营说明，正式规则文件未取得，完整性待核；员工卡本身不授予资格。",
         "reason": "同题、同一导入库、同一指标库，只更换回答提示词；补足渠道归属边界，并约束全体净销售与月度有效购买净销售的不同异常影响。查询结果需逐值比对，不能仅凭回答更长判改善。"
+      }
+    },
+    {
+      "question": "2026年7月，月末仍具备付费资格并且当月买过东西的CRM账户有多少？其中复购的有多少？有效购买净销售额与复购率各是多少？",
+      "agent_answer": "2026年7月（7月1日包含至8月1日不包含，完整自然月）在青禾CRM范围内：月末仍具备付费资格且当月有有效购买的CRM账户为564个；其中当月至少有两笔有效订单的复购账户为112个。复购率=112/564≈19.86%。这些账户当月有效订单净销售额合计为93,422.85元。口径为全门店、全渠道，按账户去重；付费资格仅按悦享年卡、家庭季卡在当月最后一天有效判断，任一合格卡满足即可，员工卡本身不授予资格。净销售额为有效订单实付减退款，并已按净额大于零筛选，不含退款大于实付的异常订单。人数按CRM会员账户计数，不等于跨系统自然人。该结果仅基于新CRM导出订单，门店老收银系统部分会员消费未导出，因此不能当作完整销售数据；月报卡种来自运营说明，正式卡产品规则文件未取得，卡种完整性仍待核。",
+      "query_status": "executed",
+      "actual_queries": [
+        {
+          "sql": "WITH sma_10003_cte AS (\n  SELECT\n    DATE_TRUNC('month', month_start) AS metric_time__month\n    , CASE WHEN case when is_paid_eligible then member_id end IS NOT NULL THEN 1 ELSE 0 END AS __monthly_paid_buyer_count\n    , case when is_paid_eligible then net_sales_cents else 0 end AS __monthly_paid_sales_cents\n    , CASE WHEN case when is_paid_eligible and valid_order_count >= 2 then member_id end IS NOT NULL THEN 1 ELSE 0 END AS __monthly_paid_repeat_buyer_count\n  FROM \"data\".\"main\".\"monthly_paid_member_summary\" monthly_paid_member_summary_src_10000\n)\n\nSELECT\n  MAX(subq_9.monthly_paid_buyer_count) AS monthly_paid_buyer_count\n  , MAX(subq_9.monthly_paid_repeat_buyer_count) AS monthly_paid_repeat_buyer_count\n  , MAX(subq_9.monthly_paid_sales_cents) AS monthly_paid_sales_cents\n  , MAX(subq_16.monthly_paid_repeat_rate) AS monthly_paid_repeat_rate\nFROM (\n  SELECT\n    SUM(__monthly_paid_buyer_count) AS monthly_paid_buyer_count\n    , SUM(__monthly_paid_repeat_buyer_count) AS monthly_paid_repeat_buyer_count\n    , SUM(__monthly_paid_sales_cents) AS monthly_paid_sales_cents\n  FROM sma_10003_cte\n  WHERE metric_time__month BETWEEN '2026-07-01' AND '2026-07-31'\n) subq_9\nCROSS JOIN (\n  SELECT\n    CAST(SUM(__monthly_paid_repeat_buyer_count) AS DOUBLE) / CAST(NULLIF(SUM(__monthly_paid_buyer_count), 0) AS DOUBLE) AS monthly_paid_repeat_rate\n  FROM sma_10003_cte\n  WHERE metric_time__month BETWEEN '2026-07-01' AND '2026-07-31'\n) subq_16",
+          "result": {
+            "status": "ok",
+            "intent": {
+              "metrics": [
+                "monthly_paid_buyer_count",
+                "monthly_paid_repeat_buyer_count",
+                "monthly_paid_sales_cents",
+                "monthly_paid_repeat_rate"
+              ],
+              "start": "2026-07-01",
+              "end": "2026-08-01",
+              "group_by": [],
+              "filters": []
+            },
+            "sql": "WITH sma_10003_cte AS (\n  SELECT\n    DATE_TRUNC('month', month_start) AS metric_time__month\n    , CASE WHEN case when is_paid_eligible then member_id end IS NOT NULL THEN 1 ELSE 0 END AS __monthly_paid_buyer_count\n    , case when is_paid_eligible then net_sales_cents else 0 end AS __monthly_paid_sales_cents\n    , CASE WHEN case when is_paid_eligible and valid_order_count >= 2 then member_id end IS NOT NULL THEN 1 ELSE 0 END AS __monthly_paid_repeat_buyer_count\n  FROM \"data\".\"main\".\"monthly_paid_member_summary\" monthly_paid_member_summary_src_10000\n)\n\nSELECT\n  MAX(subq_9.monthly_paid_buyer_count) AS monthly_paid_buyer_count\n  , MAX(subq_9.monthly_paid_repeat_buyer_count) AS monthly_paid_repeat_buyer_count\n  , MAX(subq_9.monthly_paid_sales_cents) AS monthly_paid_sales_cents\n  , MAX(subq_16.monthly_paid_repeat_rate) AS monthly_paid_repeat_rate\nFROM (\n  SELECT\n    SUM(__monthly_paid_buyer_count) AS monthly_paid_buyer_count\n    , SUM(__monthly_paid_repeat_buyer_count) AS monthly_paid_repeat_buyer_count\n    , SUM(__monthly_paid_sales_cents) AS monthly_paid_sales_cents\n  FROM sma_10003_cte\n  WHERE metric_time__month BETWEEN '2026-07-01' AND '2026-07-31'\n) subq_9\nCROSS JOIN (\n  SELECT\n    CAST(SUM(__monthly_paid_repeat_buyer_count) AS DOUBLE) / CAST(NULLIF(SUM(__monthly_paid_buyer_count), 0) AS DOUBLE) AS monthly_paid_repeat_rate\n  FROM sma_10003_cte\n  WHERE metric_time__month BETWEEN '2026-07-01' AND '2026-07-31'\n) subq_16",
+            "columns": [
+              "monthly_paid_buyer_count",
+              "monthly_paid_repeat_buyer_count",
+              "monthly_paid_sales_cents",
+              "monthly_paid_repeat_rate"
+            ],
+            "rows": [
+              [
+                564,
+                112,
+                9342285,
+                0.19858156028368795
+              ]
+            ],
+            "seconds": 0.064,
+            "units": {
+              "monthly_paid_buyer_count": "count",
+              "monthly_paid_repeat_buyer_count": "count",
+              "monthly_paid_sales_cents": "cents",
+              "monthly_paid_repeat_rate": "ratio"
+            },
+            "data_version": "qinghe-w04-v1.1",
+            "data_sha256": "2512e2c6dae08c4f4d48c7355d6ec553d8badb8ff7b8043f3a8a4cb901bcf761",
+            "catalog_sha256": "97361f14e2a9bf6b348cdda93d670ea39af2b7f5a98b88ea5e8ad00f25e906e9",
+            "coverage_notes": {
+              "source": "本次只含新 CRM 的四个导出文件；门店老收银系统里还有一部分会员的消费记录，这次没有导出，所以这份 CRM 订单不能当作完整的销售数据（老周 MSG-05318）。 迁移前未导出的订单及商品明细未取得，不能当零或据此分析商品结构。 保留退款大于实付的订单 84 笔，原金额不修正；全体订单口径的净销售额包含其负净额，有效购买、月度购买净销售额与月度复购按净额大于零筛选，不含这些订单；课程方 QH4-03 已说明其为历史手工补录错误，正确金额仍待逐笔凭据；包含错误负净额的全体净销售仅供异常核对，不作为正式经营结论。 员工内购卡 299 张（244 个账户）留库，员工卡本身不授予月报付费资格；同账户其他范围内有效卡独立判定。员工账户的订单未从全体订单指标中一概排除。",
+              "time_range": {
+                "start": "2024-09-01",
+                "end_exclusive": "2026-09-01"
+              },
+              "quarantined": {
+                "member": 0,
+                "order": 168,
+                "card": 0,
+                "shop": 0
+              }
+            }
+          },
+          "error": null
+        }
+      ],
+      "coverage_notes": {
+        "source": "本次只含新 CRM 的四个导出文件；门店老收银系统里还有一部分会员的消费记录，这次没有导出，所以这份 CRM 订单不能当作完整的销售数据（老周 MSG-05318）。 迁移前未导出的订单及商品明细未取得，不能当零或据此分析商品结构。 保留退款大于实付的订单 84 笔，原金额不修正；全体订单口径的净销售额包含其负净额，有效购买、月度购买净销售额与月度复购按净额大于零筛选，不含这些订单；课程方 QH4-03 已说明其为历史手工补录错误，正确金额仍待逐笔凭据；包含错误负净额的全体净销售仅供异常核对，不作为正式经营结论。 员工内购卡 299 张（244 个账户）留库，员工卡本身不授予月报付费资格；同账户其他范围内有效卡独立判定。员工账户的订单未从全体订单指标中一概排除。",
+        "time_range": {
+          "start": "2024-09-01",
+          "end_exclusive": "2026-09-01"
+        },
+        "quarantined": {
+          "member": 0,
+          "order": 168,
+          "card": 0,
+          "shop": 0
+        }
+      },
+      "bad_case": false,
+      "bad_case_reason": ""
+    },
+    {
+      "question": "请核对2026年6月总部付费会员月报：购买账户、复购账户、当月有效购买净销售额、复购率。只按本期月报口径。",
+      "agent_answer": "2026年6月总部付费会员月报核对（统计区间：2026-06-01（含）至2026-07-01（不含）；按CRM会员账户计数，不等于跨系统自然人）：月末符合本期月报付费资格（悦享年卡、家庭季卡且月末有效，任一卡满足即可、不按卡重复）的账户中，当月有有效订单的购买账户为589户；同月至少有两笔有效订单的复购账户为126户；当月有效购买净销售额为93,458.80元；复购率为126/589=21.39%（分母非零，已定义）。该净销售额按有效订单实付减退款统计，并仅统计净额大于零的订单，不含退款大于实付的异常负净额订单。结果未按门店或渠道拆分，范围为全门店、全渠道。数据覆盖方面：新CRM订单覆盖2024-09-01（含）至2026-09-01（不含），本次6月月报统计区间完整；但门店老收银系统部分会员消费未导出，CRM订单不能当作完整销售数据；迁移前未导出订单及商品明细未取得，不能当零分析。月报纳入卡种依运营说明，正式卡产品规则文件未取得，导出外卡种完整性待核；员工卡本身不授予月报付费资格，同账户其他范围内有效卡独立判定。",
+      "query_status": "executed",
+      "actual_queries": [
+        {
+          "sql": "WITH sma_10003_cte AS (\n  SELECT\n    DATE_TRUNC('month', month_start) AS metric_time__month\n    , CASE WHEN case when is_paid_eligible then member_id end IS NOT NULL THEN 1 ELSE 0 END AS __monthly_paid_buyer_count\n    , case when is_paid_eligible then net_sales_cents else 0 end AS __monthly_paid_sales_cents\n    , CASE WHEN case when is_paid_eligible and valid_order_count >= 2 then member_id end IS NOT NULL THEN 1 ELSE 0 END AS __monthly_paid_repeat_buyer_count\n  FROM \"data\".\"main\".\"monthly_paid_member_summary\" monthly_paid_member_summary_src_10000\n)\n\nSELECT\n  MAX(subq_9.monthly_paid_buyer_count) AS monthly_paid_buyer_count\n  , MAX(subq_9.monthly_paid_repeat_buyer_count) AS monthly_paid_repeat_buyer_count\n  , MAX(subq_9.monthly_paid_sales_cents) AS monthly_paid_sales_cents\n  , MAX(subq_16.monthly_paid_repeat_rate) AS monthly_paid_repeat_rate\nFROM (\n  SELECT\n    SUM(__monthly_paid_buyer_count) AS monthly_paid_buyer_count\n    , SUM(__monthly_paid_repeat_buyer_count) AS monthly_paid_repeat_buyer_count\n    , SUM(__monthly_paid_sales_cents) AS monthly_paid_sales_cents\n  FROM sma_10003_cte\n  WHERE metric_time__month BETWEEN '2026-06-01' AND '2026-06-30'\n) subq_9\nCROSS JOIN (\n  SELECT\n    CAST(SUM(__monthly_paid_repeat_buyer_count) AS DOUBLE) / CAST(NULLIF(SUM(__monthly_paid_buyer_count), 0) AS DOUBLE) AS monthly_paid_repeat_rate\n  FROM sma_10003_cte\n  WHERE metric_time__month BETWEEN '2026-06-01' AND '2026-06-30'\n) subq_16",
+          "result": {
+            "status": "ok",
+            "intent": {
+              "metrics": [
+                "monthly_paid_buyer_count",
+                "monthly_paid_repeat_buyer_count",
+                "monthly_paid_sales_cents",
+                "monthly_paid_repeat_rate"
+              ],
+              "start": "2026-06-01",
+              "end": "2026-07-01",
+              "group_by": [],
+              "filters": []
+            },
+            "sql": "WITH sma_10003_cte AS (\n  SELECT\n    DATE_TRUNC('month', month_start) AS metric_time__month\n    , CASE WHEN case when is_paid_eligible then member_id end IS NOT NULL THEN 1 ELSE 0 END AS __monthly_paid_buyer_count\n    , case when is_paid_eligible then net_sales_cents else 0 end AS __monthly_paid_sales_cents\n    , CASE WHEN case when is_paid_eligible and valid_order_count >= 2 then member_id end IS NOT NULL THEN 1 ELSE 0 END AS __monthly_paid_repeat_buyer_count\n  FROM \"data\".\"main\".\"monthly_paid_member_summary\" monthly_paid_member_summary_src_10000\n)\n\nSELECT\n  MAX(subq_9.monthly_paid_buyer_count) AS monthly_paid_buyer_count\n  , MAX(subq_9.monthly_paid_repeat_buyer_count) AS monthly_paid_repeat_buyer_count\n  , MAX(subq_9.monthly_paid_sales_cents) AS monthly_paid_sales_cents\n  , MAX(subq_16.monthly_paid_repeat_rate) AS monthly_paid_repeat_rate\nFROM (\n  SELECT\n    SUM(__monthly_paid_buyer_count) AS monthly_paid_buyer_count\n    , SUM(__monthly_paid_repeat_buyer_count) AS monthly_paid_repeat_buyer_count\n    , SUM(__monthly_paid_sales_cents) AS monthly_paid_sales_cents\n  FROM sma_10003_cte\n  WHERE metric_time__month BETWEEN '2026-06-01' AND '2026-06-30'\n) subq_9\nCROSS JOIN (\n  SELECT\n    CAST(SUM(__monthly_paid_repeat_buyer_count) AS DOUBLE) / CAST(NULLIF(SUM(__monthly_paid_buyer_count), 0) AS DOUBLE) AS monthly_paid_repeat_rate\n  FROM sma_10003_cte\n  WHERE metric_time__month BETWEEN '2026-06-01' AND '2026-06-30'\n) subq_16",
+            "columns": [
+              "monthly_paid_buyer_count",
+              "monthly_paid_repeat_buyer_count",
+              "monthly_paid_sales_cents",
+              "monthly_paid_repeat_rate"
+            ],
+            "rows": [
+              [
+                589,
+                126,
+                9345880,
+                0.21392190152801357
+              ]
+            ],
+            "seconds": 0.054,
+            "units": {
+              "monthly_paid_buyer_count": "count",
+              "monthly_paid_repeat_buyer_count": "count",
+              "monthly_paid_sales_cents": "cents",
+              "monthly_paid_repeat_rate": "ratio"
+            },
+            "data_version": "qinghe-w04-v1.1",
+            "data_sha256": "2512e2c6dae08c4f4d48c7355d6ec553d8badb8ff7b8043f3a8a4cb901bcf761",
+            "catalog_sha256": "97361f14e2a9bf6b348cdda93d670ea39af2b7f5a98b88ea5e8ad00f25e906e9",
+            "coverage_notes": {
+              "source": "本次只含新 CRM 的四个导出文件；门店老收银系统里还有一部分会员的消费记录，这次没有导出，所以这份 CRM 订单不能当作完整的销售数据（老周 MSG-05318）。 迁移前未导出的订单及商品明细未取得，不能当零或据此分析商品结构。 保留退款大于实付的订单 84 笔，原金额不修正；全体订单口径的净销售额包含其负净额，有效购买、月度购买净销售额与月度复购按净额大于零筛选，不含这些订单；课程方 QH4-03 已说明其为历史手工补录错误，正确金额仍待逐笔凭据；包含错误负净额的全体净销售仅供异常核对，不作为正式经营结论。 员工内购卡 299 张（244 个账户）留库，员工卡本身不授予月报付费资格；同账户其他范围内有效卡独立判定。员工账户的订单未从全体订单指标中一概排除。",
+              "time_range": {
+                "start": "2024-09-01",
+                "end_exclusive": "2026-09-01"
+              },
+              "quarantined": {
+                "member": 0,
+                "order": 168,
+                "card": 0,
+                "shop": 0
+              }
+            }
+          },
+          "error": null
+        }
+      ],
+      "coverage_notes": {
+        "source": "本次只含新 CRM 的四个导出文件；门店老收银系统里还有一部分会员的消费记录，这次没有导出，所以这份 CRM 订单不能当作完整的销售数据（老周 MSG-05318）。 迁移前未导出的订单及商品明细未取得，不能当零或据此分析商品结构。 保留退款大于实付的订单 84 笔，原金额不修正；全体订单口径的净销售额包含其负净额，有效购买、月度购买净销售额与月度复购按净额大于零筛选，不含这些订单；课程方 QH4-03 已说明其为历史手工补录错误，正确金额仍待逐笔凭据；包含错误负净额的全体净销售仅供异常核对，不作为正式经营结论。 员工内购卡 299 张（244 个账户）留库，员工卡本身不授予月报付费资格；同账户其他范围内有效卡独立判定。员工账户的订单未从全体订单指标中一概排除。",
+        "time_range": {
+          "start": "2024-09-01",
+          "end_exclusive": "2026-09-01"
+        },
+        "quarantined": {
+          "member": 0,
+          "order": 168,
+          "card": 0,
+          "shop": 0
+        }
+      },
+      "bad_case": false,
+      "bad_case_reason": ""
+    },
+    {
+      "question": "2026年8月总部付费会员当月有效订单共有几笔？平均每笔有效购买金额多少元？",
+      "agent_answer": "2026年8月（8月1日包含、9月1日不包含，完整自然月）在青禾当前CRM数据范围内，按月末符合总部月报付费会员资格（悦享年卡、家庭季卡）的账户统计，全门店、全渠道，当月有效订单共761笔；平均每笔有效购买金额为113.03元（按有效购买净销售额除以有效订单数，金额由分换算为元）。有效购买口径按净额大于零筛选，因此不含退款大于实付的负净额异常订单。该结果仅基于本次新CRM导出，门店老收银系统未导出的消费记录不在内，不能视为完整销售数据；员工卡本身不授予月报付费资格，但员工账户订单未从本指标中一概排除。",
+      "query_status": "executed",
+      "actual_queries": [
+        {
+          "sql": "WITH sma_10003_cte AS (\n  SELECT\n    DATE_TRUNC('month', month_start) AS metric_time__month\n    , case when is_paid_eligible then valid_order_count else 0 end AS __monthly_paid_order_count\n    , case when is_paid_eligible then net_sales_cents else 0 end AS __monthly_paid_sales_cents\n  FROM \"data\".\"main\".\"monthly_paid_member_summary\" monthly_paid_member_summary_src_10000\n)\n\nSELECT\n  MAX(subq_8.monthly_paid_order_count) AS monthly_paid_order_count\n  , MAX(subq_15.monthly_paid_avg_order_value) AS monthly_paid_avg_order_value\nFROM (\n  SELECT\n    SUM(__monthly_paid_order_count) AS monthly_paid_order_count\n  FROM sma_10003_cte\n  WHERE metric_time__month BETWEEN '2026-08-01' AND '2026-08-31'\n) subq_8\nCROSS JOIN (\n  SELECT\n    CAST(SUM(__monthly_paid_sales_cents) AS DOUBLE) / CAST(NULLIF(SUM(__monthly_paid_order_count), 0) AS DOUBLE) AS monthly_paid_avg_order_value\n  FROM sma_10003_cte\n  WHERE metric_time__month BETWEEN '2026-08-01' AND '2026-08-31'\n) subq_15",
+          "result": {
+            "status": "ok",
+            "intent": {
+              "metrics": [
+                "monthly_paid_order_count",
+                "monthly_paid_avg_order_value"
+              ],
+              "start": "2026-08-01",
+              "end": "2026-09-01",
+              "group_by": [],
+              "filters": []
+            },
+            "sql": "WITH sma_10003_cte AS (\n  SELECT\n    DATE_TRUNC('month', month_start) AS metric_time__month\n    , case when is_paid_eligible then valid_order_count else 0 end AS __monthly_paid_order_count\n    , case when is_paid_eligible then net_sales_cents else 0 end AS __monthly_paid_sales_cents\n  FROM \"data\".\"main\".\"monthly_paid_member_summary\" monthly_paid_member_summary_src_10000\n)\n\nSELECT\n  MAX(subq_8.monthly_paid_order_count) AS monthly_paid_order_count\n  , MAX(subq_15.monthly_paid_avg_order_value) AS monthly_paid_avg_order_value\nFROM (\n  SELECT\n    SUM(__monthly_paid_order_count) AS monthly_paid_order_count\n  FROM sma_10003_cte\n  WHERE metric_time__month BETWEEN '2026-08-01' AND '2026-08-31'\n) subq_8\nCROSS JOIN (\n  SELECT\n    CAST(SUM(__monthly_paid_sales_cents) AS DOUBLE) / CAST(NULLIF(SUM(__monthly_paid_order_count), 0) AS DOUBLE) AS monthly_paid_avg_order_value\n  FROM sma_10003_cte\n  WHERE metric_time__month BETWEEN '2026-08-01' AND '2026-08-31'\n) subq_15",
+            "columns": [
+              "monthly_paid_order_count",
+              "monthly_paid_avg_order_value"
+            ],
+            "rows": [
+              [
+                761,
+                11303.440210249672
+              ]
+            ],
+            "seconds": 0.048,
+            "units": {
+              "monthly_paid_order_count": "count",
+              "monthly_paid_avg_order_value": "cents_per_order"
+            },
+            "data_version": "qinghe-w04-v1.1",
+            "data_sha256": "2512e2c6dae08c4f4d48c7355d6ec553d8badb8ff7b8043f3a8a4cb901bcf761",
+            "catalog_sha256": "97361f14e2a9bf6b348cdda93d670ea39af2b7f5a98b88ea5e8ad00f25e906e9",
+            "coverage_notes": {
+              "source": "本次只含新 CRM 的四个导出文件；门店老收银系统里还有一部分会员的消费记录，这次没有导出，所以这份 CRM 订单不能当作完整的销售数据（老周 MSG-05318）。 迁移前未导出的订单及商品明细未取得，不能当零或据此分析商品结构。 保留退款大于实付的订单 84 笔，原金额不修正；全体订单口径的净销售额包含其负净额，有效购买、月度购买净销售额与月度复购按净额大于零筛选，不含这些订单；课程方 QH4-03 已说明其为历史手工补录错误，正确金额仍待逐笔凭据；包含错误负净额的全体净销售仅供异常核对，不作为正式经营结论。 员工内购卡 299 张（244 个账户）留库，员工卡本身不授予月报付费资格；同账户其他范围内有效卡独立判定。员工账户的订单未从全体订单指标中一概排除。",
+              "time_range": {
+                "start": "2024-09-01",
+                "end_exclusive": "2026-09-01"
+              },
+              "quarantined": {
+                "member": 0,
+                "order": 168,
+                "card": 0,
+                "shop": 0
+              }
+            }
+          },
+          "error": null
+        }
+      ],
+      "coverage_notes": {
+        "source": "本次只含新 CRM 的四个导出文件；门店老收银系统里还有一部分会员的消费记录，这次没有导出，所以这份 CRM 订单不能当作完整的销售数据（老周 MSG-05318）。 迁移前未导出的订单及商品明细未取得，不能当零或据此分析商品结构。 保留退款大于实付的订单 84 笔，原金额不修正；全体订单口径的净销售额包含其负净额，有效购买、月度购买净销售额与月度复购按净额大于零筛选，不含这些订单；课程方 QH4-03 已说明其为历史手工补录错误，正确金额仍待逐笔凭据；包含错误负净额的全体净销售仅供异常核对，不作为正式经营结论。 员工内购卡 299 张（244 个账户）留库，员工卡本身不授予月报付费资格；同账户其他范围内有效卡独立判定。员工账户的订单未从全体订单指标中一概排除。",
+        "time_range": {
+          "start": "2024-09-01",
+          "end_exclusive": "2026-09-01"
+        },
+        "quarantined": {
+          "member": 0,
+          "order": 168,
+          "card": 0,
+          "shop": 0
+        }
+      },
+      "bad_case": false,
+      "bad_case_reason": ""
+    },
+    {
+      "question": "2026年7月，按成交渠道分别给出创建订单数（包括取消）和净销售额；这能直接作为门店业绩吗？",
+      "agent_answer": "2026年7月（2026-07-01包含至2026-08-01不包含）按成交渠道分解：小程序创建订单数2855笔、净销售额245,202.53元；门店4181笔、337,806.05元；商城1406笔、125,238.09元。创建订单数按订单笔数统计并包含取消单；净销售额按已支付订单实付减退款统计，取消单不计，且覆盖说明中的超额退款订单负净额会进入该口径。该结果是按成交渠道拆分，不等于门店业绩归属，不能直接作为门店业绩；渠道归属口径未经业务方确认，需待确认。另本次仅含新CRM导出，旧收银系统部分消费记录未导出，CRM订单不能视为完整销售数据。",
+      "query_status": "executed",
+      "actual_queries": [
+        {
+          "sql": "SELECT\n  order__channel\n  , SUM(__order_count) AS order_count\n  , SUM(__net_sales_cents) AS net_sales_cents\nFROM (\n  SELECT\n    channel AS order__channel\n    , CASE WHEN order_id IS NOT NULL THEN 1 ELSE 0 END AS __order_count\n    , case when status = 'paid' then paid_cents - refund_cents else 0 end AS __net_sales_cents\n  FROM \"data\".\"main\".\"orders_enriched\" orders_src_10000\n  WHERE DATE_TRUNC('day', ordered_at) BETWEEN '2026-07-01' AND '2026-07-31'\n) subq_6\nGROUP BY\n  order__channel",
+          "result": {
+            "status": "ok",
+            "intent": {
+              "metrics": [
+                "order_count",
+                "net_sales_cents"
+              ],
+              "start": "2026-07-01",
+              "end": "2026-08-01",
+              "group_by": [
+                "order__channel"
+              ],
+              "filters": []
+            },
+            "sql": "SELECT\n  order__channel\n  , SUM(__order_count) AS order_count\n  , SUM(__net_sales_cents) AS net_sales_cents\nFROM (\n  SELECT\n    channel AS order__channel\n    , CASE WHEN order_id IS NOT NULL THEN 1 ELSE 0 END AS __order_count\n    , case when status = 'paid' then paid_cents - refund_cents else 0 end AS __net_sales_cents\n  FROM \"data\".\"main\".\"orders_enriched\" orders_src_10000\n  WHERE DATE_TRUNC('day', ordered_at) BETWEEN '2026-07-01' AND '2026-07-31'\n) subq_6\nGROUP BY\n  order__channel",
+            "columns": [
+              "order__channel",
+              "order_count",
+              "net_sales_cents"
+            ],
+            "rows": [
+              [
+                "小程序",
+                2855,
+                24520253
+              ],
+              [
+                "门店",
+                4181,
+                33780605
+              ],
+              [
+                "商城",
+                1406,
+                12523809
+              ]
+            ],
+            "seconds": 0.054,
+            "units": {
+              "order_count": "count",
+              "net_sales_cents": "cents"
+            },
+            "data_version": "qinghe-w04-v1.1",
+            "data_sha256": "2512e2c6dae08c4f4d48c7355d6ec553d8badb8ff7b8043f3a8a4cb901bcf761",
+            "catalog_sha256": "97361f14e2a9bf6b348cdda93d670ea39af2b7f5a98b88ea5e8ad00f25e906e9",
+            "coverage_notes": {
+              "source": "本次只含新 CRM 的四个导出文件；门店老收银系统里还有一部分会员的消费记录，这次没有导出，所以这份 CRM 订单不能当作完整的销售数据（老周 MSG-05318）。 迁移前未导出的订单及商品明细未取得，不能当零或据此分析商品结构。 保留退款大于实付的订单 84 笔，原金额不修正；全体订单口径的净销售额包含其负净额，有效购买、月度购买净销售额与月度复购按净额大于零筛选，不含这些订单；课程方 QH4-03 已说明其为历史手工补录错误，正确金额仍待逐笔凭据；包含错误负净额的全体净销售仅供异常核对，不作为正式经营结论。 员工内购卡 299 张（244 个账户）留库，员工卡本身不授予月报付费资格；同账户其他范围内有效卡独立判定。员工账户的订单未从全体订单指标中一概排除。",
+              "time_range": {
+                "start": "2024-09-01",
+                "end_exclusive": "2026-09-01"
+              },
+              "quarantined": {
+                "member": 0,
+                "order": 168,
+                "card": 0,
+                "shop": 0
+              }
+            }
+          },
+          "error": null
+        }
+      ],
+      "coverage_notes": {
+        "source": "本次只含新 CRM 的四个导出文件；门店老收银系统里还有一部分会员的消费记录，这次没有导出，所以这份 CRM 订单不能当作完整的销售数据（老周 MSG-05318）。 迁移前未导出的订单及商品明细未取得，不能当零或据此分析商品结构。 保留退款大于实付的订单 84 笔，原金额不修正；全体订单口径的净销售额包含其负净额，有效购买、月度购买净销售额与月度复购按净额大于零筛选，不含这些订单；课程方 QH4-03 已说明其为历史手工补录错误，正确金额仍待逐笔凭据；包含错误负净额的全体净销售仅供异常核对，不作为正式经营结论。 员工内购卡 299 张（244 个账户）留库，员工卡本身不授予月报付费资格；同账户其他范围内有效卡独立判定。员工账户的订单未从全体订单指标中一概排除。",
+        "time_range": {
+          "start": "2024-09-01",
+          "end_exclusive": "2026-09-01"
+        },
+        "quarantined": {
+          "member": 0,
+          "order": 168,
+          "card": 0,
+          "shop": 0
+        }
+      },
+      "bad_case": false,
+      "bad_case_reason": ""
+    },
+    {
+      "question": "2026年8月总部付费会员购买账户数，请按成交门店分别列出。",
+      "agent_answer": "“总部付费会员购买账户数”对应月末付费会员购买人数（monthly_paid_buyer_count），该指标仅支持完整自然月、全门店、全渠道口径，且不支持按成交门店拆分；因此无法按成交门店分别列出。",
+      "query_status": "not_executed",
+      "actual_queries": [],
+      "coverage_notes": {
+        "source": "本次只含新 CRM 的四个导出文件；门店老收银系统里还有一部分会员的消费记录，这次没有导出，所以这份 CRM 订单不能当作完整的销售数据（老周 MSG-05318）。 迁移前未导出的订单及商品明细未取得，不能当零或据此分析商品结构。 保留退款大于实付的订单 84 笔，原金额不修正；全体订单口径的净销售额包含其负净额，有效购买、月度购买净销售额与月度复购按净额大于零筛选，不含这些订单；课程方 QH4-03 已说明其为历史手工补录错误，正确金额仍待逐笔凭据；包含错误负净额的全体净销售仅供异常核对，不作为正式经营结论。 员工内购卡 299 张（244 个账户）留库，员工卡本身不授予月报付费资格；同账户其他范围内有效卡独立判定。员工账户的订单未从全体订单指标中一概排除。",
+        "time_range": {
+          "start": "2024-09-01",
+          "end_exclusive": "2026-09-01"
+        },
+        "quarantined": {
+          "member": 0,
+          "order": 168,
+          "card": 0,
+          "shop": 0
+        }
+      },
+      "bad_case": false,
+      "bad_case_reason": "",
+      "tuning": {
+        "before": {
+          "agent_answer": "“总部付费会员购买账户数”对应指标「月末付费会员购买人数」(monthly_paid_buyer_count)，该指标仅支持完整自然月、全门店、全渠道口径，不支持按「成交门店」拆分；其可用维度只有会员归属门店(home_store / home_store__store_name / home_store__region)、会员账户、会员等级和统计月，没有成交门店维度。2026年8月属于完整自然月且在数据覆盖范围内，但“按成交门店分别列出”超出该指标能力。如需要，可改为按会员归属门店拆分，或仅查询全门店口径的2026年8月总数。",
+          "query_status": "not_executed",
+          "actual_queries": [],
+          "coverage_notes": {
+            "source": "本次只含新 CRM 的四个导出文件；门店老收银系统里还有一部分会员的消费记录，这次没有导出，所以这份 CRM 订单不能当作完整的销售数据（老周 MSG-05318）。 迁移前未导出的订单及商品明细未取得，不能当零或据此分析商品结构。 保留退款大于实付的订单 84 笔，原金额不修正；全体订单口径的净销售额包含其负净额，有效购买、月度购买净销售额与月度复购按净额大于零筛选，不含这些订单；课程方 QH4-03 已说明其为历史手工补录错误，正确金额仍待逐笔凭据；包含错误负净额的全体净销售仅供异常核对，不作为正式经营结论。 员工内购卡 299 张（244 个账户）留库，员工卡本身不授予月报付费资格；同账户其他范围内有效卡独立判定。员工账户的订单未从全体订单指标中一概排除。",
+            "time_range": {
+              "start": "2024-09-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "quarantined": {
+              "member": 0,
+              "order": 168,
+              "card": 0,
+              "shop": 0
+            }
+          },
+          "bad_case": true,
+          "bad_case_reason": "拒绝成交门店分组的状态正确，但推荐归属门店拆分，同样违反付费月报全门店合计约束。"
+        },
+        "change_location": "提示词／上下文",
+        "change": "可连接的维度只表示技术可查询，不代表业务口径允许。判断请求及提出替代建议时，均须同时满足所选指标的 query_policy 与 constraints；已有合计范围限制时，不得因维度可连接而建议按该维度拆分或筛选。拒绝原因和替代方案不得互相矛盾；不能确认替代方案符合全部限制时，只说明限制并提出必要澄清。",
+        "reason": "根因是把技术可连接维度当成业务许可；追加通用限制优先与替代方案同等校验。保留冻结期望，同库同题复验8题，非只回测失败题。"
       }
     }
   ]

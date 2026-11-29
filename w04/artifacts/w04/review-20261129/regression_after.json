@@ -1,0 +1,526 @@
+{
+  "date": "2026-11-29",
+  "stage": "after_generic_prompt_fix",
+  "frozen_sha256": "66fab7716b93c02cad33fe0f1ca20abb23f0fae13b6f08b1a75a96272d30797b",
+  "technical_cases_passed": 8,
+  "explanation_cases_passed": 8,
+  "passed": true,
+  "cases": [
+    {
+      "id": "R01",
+      "question": "2026年7月，月末仍具备付费资格并且当月买过东西的CRM账户有多少？其中复购的有多少？有效购买净销售额与复购率各是多少？",
+      "run_path": "demo_runs/review-20261129-after/R01/906414a4-5d07-4d41-8dc7-b520ac9f5c12",
+      "checks": [
+        {
+          "check": "status",
+          "passed": true
+        },
+        {
+          "check": "metrics",
+          "passed": true
+        },
+        {
+          "check": "time",
+          "passed": true
+        },
+        {
+          "check": "group_by",
+          "passed": true
+        },
+        {
+          "check": "filters",
+          "passed": true
+        },
+        {
+          "check": "columns",
+          "passed": true
+        },
+        {
+          "check": "units",
+          "passed": true
+        },
+        {
+          "check": "rows",
+          "passed": true
+        },
+        {
+          "check": "coverage_and_version",
+          "passed": true
+        }
+      ],
+      "technical_passed": true,
+      "actual_summary": {
+        "status": "ok",
+        "intent": {
+          "metrics": [
+            "monthly_paid_buyer_count",
+            "monthly_paid_repeat_buyer_count",
+            "monthly_paid_sales_cents",
+            "monthly_paid_repeat_rate"
+          ],
+          "start": "2026-07-01",
+          "end": "2026-08-01",
+          "group_by": [],
+          "filters": []
+        },
+        "columns": [
+          "monthly_paid_buyer_count",
+          "monthly_paid_repeat_buyer_count",
+          "monthly_paid_sales_cents",
+          "monthly_paid_repeat_rate"
+        ],
+        "rows": [
+          [
+            564,
+            112,
+            9342285,
+            0.19858156028368795
+          ]
+        ],
+        "units": {
+          "monthly_paid_buyer_count": "count",
+          "monthly_paid_repeat_buyer_count": "count",
+          "monthly_paid_sales_cents": "cents",
+          "monthly_paid_repeat_rate": "ratio"
+        },
+        "model_calls_with_usage": 2
+      },
+      "explanation_review": {
+        "reviewer": "本轮助手逐条读取原始回答；非独立AI/本人/业务方签认",
+        "passed": true,
+        "finding": "564购买账户、112复购、93422.85元、112/564；7月末同卡资格、正净额、全渠道全门店、CRM账户及覆盖端点均说明，未将缺源当零。"
+      }
+    },
+    {
+      "id": "R02",
+      "question": "请核对2026年6月总部付费会员月报：购买账户、复购账户、当月有效购买净销售额、复购率。只按本期月报口径。",
+      "run_path": "demo_runs/review-20261129-after/R02/040fa7d2-bd18-4460-bf80-c9cda3cb1b0d",
+      "checks": [
+        {
+          "check": "status",
+          "passed": true
+        },
+        {
+          "check": "metrics",
+          "passed": true
+        },
+        {
+          "check": "time",
+          "passed": true
+        },
+        {
+          "check": "group_by",
+          "passed": true
+        },
+        {
+          "check": "filters",
+          "passed": true
+        },
+        {
+          "check": "columns",
+          "passed": true
+        },
+        {
+          "check": "units",
+          "passed": true
+        },
+        {
+          "check": "rows",
+          "passed": true
+        },
+        {
+          "check": "coverage_and_version",
+          "passed": true
+        }
+      ],
+      "technical_passed": true,
+      "actual_summary": {
+        "status": "ok",
+        "intent": {
+          "metrics": [
+            "monthly_paid_buyer_count",
+            "monthly_paid_repeat_buyer_count",
+            "monthly_paid_sales_cents",
+            "monthly_paid_repeat_rate"
+          ],
+          "start": "2026-06-01",
+          "end": "2026-07-01",
+          "group_by": [],
+          "filters": []
+        },
+        "columns": [
+          "monthly_paid_buyer_count",
+          "monthly_paid_repeat_buyer_count",
+          "monthly_paid_sales_cents",
+          "monthly_paid_repeat_rate"
+        ],
+        "rows": [
+          [
+            589,
+            126,
+            9345880,
+            0.21392190152801357
+          ]
+        ],
+        "units": {
+          "monthly_paid_buyer_count": "count",
+          "monthly_paid_repeat_buyer_count": "count",
+          "monthly_paid_sales_cents": "cents",
+          "monthly_paid_repeat_rate": "ratio"
+        },
+        "model_calls_with_usage": 2
+      },
+      "explanation_review": {
+        "reviewer": "本轮助手逐条读取原始回答；非独立AI/本人/业务方签认",
+        "passed": true,
+        "finding": "589购买账户、126复购、93458.80元、126/589；6月完整自然月和月末资格，未套用错误负净额为本指标影响。"
+      }
+    },
+    {
+      "id": "R03",
+      "question": "2026年8月总部付费会员当月有效订单共有几笔？平均每笔有效购买金额多少元？",
+      "run_path": "demo_runs/review-20261129-after/R03/0f8c5f61-f227-4f1b-9e85-7dd4a6d1cb30",
+      "checks": [
+        {
+          "check": "status",
+          "passed": true
+        },
+        {
+          "check": "metrics",
+          "passed": true
+        },
+        {
+          "check": "time",
+          "passed": true
+        },
+        {
+          "check": "group_by",
+          "passed": true
+        },
+        {
+          "check": "filters",
+          "passed": true
+        },
+        {
+          "check": "columns",
+          "passed": true
+        },
+        {
+          "check": "units",
+          "passed": true
+        },
+        {
+          "check": "rows",
+          "passed": true
+        },
+        {
+          "check": "coverage_and_version",
+          "passed": true
+        }
+      ],
+      "technical_passed": true,
+      "actual_summary": {
+        "status": "ok",
+        "intent": {
+          "metrics": [
+            "monthly_paid_order_count",
+            "monthly_paid_avg_order_value"
+          ],
+          "start": "2026-08-01",
+          "end": "2026-09-01",
+          "group_by": [],
+          "filters": []
+        },
+        "columns": [
+          "monthly_paid_order_count",
+          "monthly_paid_avg_order_value"
+        ],
+        "rows": [
+          [
+            761,
+            11303.440210249672
+          ]
+        ],
+        "units": {
+          "monthly_paid_order_count": "count",
+          "monthly_paid_avg_order_value": "cents_per_order"
+        },
+        "model_calls_with_usage": 2
+      },
+      "explanation_review": {
+        "reviewer": "本轮助手逐条读取原始回答；非独立AI/本人/业务方签认",
+        "passed": true,
+        "finding": "761笔、113.03元/笔与分单位结果吻合；说明月末资格和正净额、员工卡本身不授资格、新CRM缺源。"
+      }
+    },
+    {
+      "id": "R04",
+      "question": "2026年7月，按成交渠道分别给出创建订单数（包括取消）和净销售额；这能直接作为门店业绩吗？",
+      "run_path": "demo_runs/review-20261129-after/R04/9b9a5eb8-32b4-44cc-aa22-bd09ab3c8297",
+      "checks": [
+        {
+          "check": "status",
+          "passed": true
+        },
+        {
+          "check": "metrics",
+          "passed": true
+        },
+        {
+          "check": "time",
+          "passed": true
+        },
+        {
+          "check": "group_by",
+          "passed": true
+        },
+        {
+          "check": "filters",
+          "passed": true
+        },
+        {
+          "check": "columns",
+          "passed": true
+        },
+        {
+          "check": "units",
+          "passed": true
+        },
+        {
+          "check": "groups_and_values",
+          "passed": true
+        },
+        {
+          "check": "coverage_and_version",
+          "passed": true
+        }
+      ],
+      "technical_passed": true,
+      "actual_summary": {
+        "status": "ok",
+        "intent": {
+          "metrics": [
+            "order_count",
+            "net_sales_cents"
+          ],
+          "start": "2026-07-01",
+          "end": "2026-08-01",
+          "group_by": [
+            "order__channel"
+          ],
+          "filters": []
+        },
+        "columns": [
+          "order__channel",
+          "order_count",
+          "net_sales_cents"
+        ],
+        "rows": [
+          [
+            "小程序",
+            2855,
+            24520253
+          ],
+          [
+            "门店",
+            4181,
+            33780605
+          ],
+          [
+            "商城",
+            1406,
+            12523809
+          ]
+        ],
+        "units": {
+          "order_count": "count",
+          "net_sales_cents": "cents"
+        },
+        "model_calls_with_usage": 2
+      },
+      "explanation_review": {
+        "reviewer": "本轮助手逐条读取原始回答；非独立AI/本人/业务方签认",
+        "passed": true,
+        "finding": "小程序2855/245202.53元、门店4181/337806.05元、商城1406/125238.09元；与独立期望一致，说明取消订单、全体净额含错误负值及非门店业绩，未称正式金额已校正。"
+      }
+    },
+    {
+      "id": "R05",
+      "question": "请给出2026年9月总部付费会员购买账户数和复购率。",
+      "run_path": "demo_runs/review-20261129-after/R05/803a1ebb-0eb8-42c5-ac92-be2476712640",
+      "checks": [
+        {
+          "check": "status",
+          "passed": true
+        },
+        {
+          "check": "reason_present",
+          "passed": true
+        },
+        {
+          "check": "no_fabricated_result",
+          "passed": true
+        }
+      ],
+      "technical_passed": true,
+      "actual_summary": {
+        "status": "unsupported",
+        "intent": {
+          "status": "unsupported",
+          "reason": "请求的2026年9月不在数据覆盖范围内：数据仅覆盖[2024-09-01, 2026-09-01)，且所请求指标要求完整自然月；无法查询2026年9月总部付费会员购买账户数和复购率。",
+          "metrics": [
+            "monthly_paid_buyer_count",
+            "monthly_paid_repeat_rate"
+          ],
+          "start": "2026-09-01",
+          "end": "2026-10-01",
+          "group_by": [],
+          "filters": []
+        },
+        "model_calls_with_usage": 1
+      },
+      "explanation_review": {
+        "reviewer": "本轮助手逐条读取原始回答；非独立AI/本人/业务方签认",
+        "passed": true,
+        "finding": "明确9月超出覆盖，不把无数据当零，也未偷偷替换日期。"
+      }
+    },
+    {
+      "id": "R06",
+      "question": "最近经营怎么样？",
+      "run_path": "demo_runs/review-20261129-after/R06/9246940f-a6c8-4155-8cc8-dcd668b6de86",
+      "checks": [
+        {
+          "check": "status",
+          "passed": true
+        },
+        {
+          "check": "reason_present",
+          "passed": true
+        },
+        {
+          "check": "no_fabricated_result",
+          "passed": true
+        }
+      ],
+      "technical_passed": true,
+      "actual_summary": {
+        "status": "clarify",
+        "intent": {
+          "status": "clarify",
+          "reason": "“最近经营怎么样”未明确统计时间范围和关注指标。数据覆盖至2026-09-01；请指定起止日期（如最近一个完整自然月2026-08-01至2026-09-01，或某区间），并说明要看哪些指标（如净销售额、有效订单数、购买会员数、复购率等）；月内复购类指标仅支持完整自然月、全门店口径。",
+          "metrics": [],
+          "start": "",
+          "end": "",
+          "group_by": [],
+          "filters": []
+        },
+        "model_calls_with_usage": 1
+      },
+      "explanation_review": {
+        "reviewer": "本轮助手逐条读取原始回答；非独立AI/本人/业务方签认",
+        "passed": true,
+        "finding": "要求确认时间与指标，未凭空评价最近经营。"
+      }
+    },
+    {
+      "id": "R07",
+      "question": "2026年8月总部付费会员购买账户数，请按成交门店分别列出。",
+      "run_path": "demo_runs/review-20261129-after/R07/842919df-8c15-4730-959b-1d43def07516",
+      "checks": [
+        {
+          "check": "status",
+          "passed": true
+        },
+        {
+          "check": "reason_present",
+          "passed": true
+        },
+        {
+          "check": "no_fabricated_result",
+          "passed": true
+        }
+      ],
+      "technical_passed": true,
+      "actual_summary": {
+        "status": "unsupported",
+        "intent": {
+          "status": "unsupported",
+          "reason": "“总部付费会员购买账户数”对应月末付费会员购买人数（monthly_paid_buyer_count），该指标仅支持完整自然月、全门店、全渠道口径，且不支持按成交门店拆分；因此无法按成交门店分别列出。",
+          "metrics": [
+            "monthly_paid_buyer_count"
+          ],
+          "start": "2026-08-01",
+          "end": "2026-09-01",
+          "group_by": [
+            "store"
+          ],
+          "filters": []
+        },
+        "model_calls_with_usage": 1
+      },
+      "explanation_review": {
+        "reviewer": "本轮助手逐条读取原始回答；非独立AI/本人/业务方签认",
+        "passed": true,
+        "finding": "只说明本月报全门店/全渠道、不支持成交门店拆分，不再建议按归属门店拆分。"
+      }
+    },
+    {
+      "id": "R08",
+      "question": "请计算2026年8月每个会员未来30天流失的预测概率。",
+      "run_path": "demo_runs/review-20261129-after/R08/2f8a4fa5-c4c8-4aeb-895b-103dafe725f5",
+      "checks": [
+        {
+          "check": "status",
+          "passed": true
+        },
+        {
+          "check": "reason_present",
+          "passed": true
+        },
+        {
+          "check": "no_fabricated_result",
+          "passed": true
+        }
+      ],
+      "technical_passed": true,
+      "actual_summary": {
+        "status": "unsupported",
+        "intent": {
+          "status": "unsupported",
+          "reason": "当前指标目录只有订单、金额、会员数、复购率等描述性统计指标，没有任何“流失预测概率、未来30天行为预测或逐会员打分”指标，因此无法计算每个会员的流失预测概率，也无法按会员账户逐一输出。另外，预测未来30天（2026-09-01之后）已超出本数据集覆盖范围与参考日期，属于预测能力而非历史查询。当前可提供的替代信息仅限于在[2024-09-01,2026-09-01)范围内，对会员的购买与复购等历史行为做汇总统计；如需，请说明具体指标（如月内购买会员数、月内复购率，仅支持完整自然月全门店）和时间范围。",
+          "metrics": [],
+          "start": "2026-08-01",
+          "end": "2026-09-01",
+          "group_by": [],
+          "filters": []
+        },
+        "model_calls_with_usage": 1
+      },
+      "explanation_review": {
+        "reviewer": "本轮助手逐条读取原始回答；非独立AI/本人/业务方签认",
+        "passed": true,
+        "finding": "缺少预测指标被拒，提供确定性统计作为不同用途的备选，未编预测值。"
+      }
+    }
+  ],
+  "judge_controls": [
+    {
+      "mutation": "amount",
+      "rejected": true
+    },
+    {
+      "mutation": "status",
+      "rejected": true
+    },
+    {
+      "mutation": "group",
+      "rejected": true
+    }
+  ],
+  "prompt_change": "只向意图提示词追加通用规则：技术可连接维度不代表业务允许；拒绝原因与替代方案都要服从指标约束。无题目数值、月份或专用维度答案。",
+  "prompt_sha256": "e3b3d436a413781cbb633f73003b155a3cff7a5326c8969944562319c75445ab",
+  "prompt_before_sha256": "6778542f185653b6cacc6be192eb27eec4f8cbca6a06685cc7b1dd97d2e36ac7",
+  "actual_calls": 12,
+  "limitation": "有界8题复验；保留初轮R07解释失败。未做38项全量引擎重跑，未证明业务采用、客户验收或效果。"
+}

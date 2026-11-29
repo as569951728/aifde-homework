@@ -1,5 +1,5 @@
 {
-  "selected_chain": "当前主链路A：新CRM已覆盖范围的2026年8月付费会员月报四问；同题仅补日期覆盖端点说明。旁证B保留2026-11-18渠道归属调优历史，日期及版本分列。",
+  "selected_chain": "运营准备总部付费会员月报→自然语言提问→模型选受约束指标→程序查询→带来源和口径的回答→人工核对→用于月报。技术证据止于回答；人工核对及真实采用待业务验证。2026-11-29新增8题跨月/边界复验，并保留11月18/21日原调优。",
   "runs": [
     {
       "run_path": "demo_runs/checkpoint-20261121-after/aa881252-2844-4a46-9f06-f00cf5575326",
@@ -25,6 +25,39 @@
         "change_location": "提示词／上下文",
         "change": "以product/w03_answer_prompt.txt为底本，只在文件末尾追加一段：按渠道分组时，要说清这是按成交渠道的分解，不等于门店业绩归属，渠道归属口径未经业务方确认时必须写明待确认。覆盖说明列出的是各指标共同背景，回答只叙述实际查询指标的影响：全体订单净销售额包含超额退款的负净额；月度有效购买净销售额和月度复购先按净额大于零筛选，不含这些订单，不要把前者限制误套到后者。月报卡种来自运营说明，正式规则文件未取得，完整性待核；员工卡本身不授予资格。",
         "reason": "同题、同一导入库、同一指标库，只更换回答提示词；补足渠道归属边界，并约束全体净销售与月度有效购买净销售的不同异常影响。查询结果需逐值比对，不能仅凭回答更长判改善。"
+      }
+    },
+    {
+      "run_path": "demo_runs/review-20261129-after/R01/906414a4-5d07-4d41-8dc7-b520ac9f5c12",
+      "bad_case": false,
+      "bad_case_reason": ""
+    },
+    {
+      "run_path": "demo_runs/review-20261129-after/R02/040fa7d2-bd18-4460-bf80-c9cda3cb1b0d",
+      "bad_case": false,
+      "bad_case_reason": ""
+    },
+    {
+      "run_path": "demo_runs/review-20261129-after/R03/0f8c5f61-f227-4f1b-9e85-7dd4a6d1cb30",
+      "bad_case": false,
+      "bad_case_reason": ""
+    },
+    {
+      "run_path": "demo_runs/review-20261129-after/R04/9b9a5eb8-32b4-44cc-aa22-bd09ab3c8297",
+      "bad_case": false,
+      "bad_case_reason": ""
+    },
+    {
+      "run_path": "demo_runs/review-20261129-after/R07/842919df-8c15-4730-959b-1d43def07516",
+      "bad_case": false,
+      "bad_case_reason": "",
+      "tuning": {
+        "before_run_path": "demo_runs/review-20261129/R07/12dff41b-4063-4d27-a89c-1dbcb0ee9cc7",
+        "before_bad_case": true,
+        "before_bad_case_reason": "拒绝成交门店分组的状态正确，但推荐归属门店拆分，同样违反付费月报全门店合计约束。",
+        "change_location": "提示词／上下文",
+        "change": "可连接的维度只表示技术可查询，不代表业务口径允许。判断请求及提出替代建议时，均须同时满足所选指标的 query_policy 与 constraints；已有合计范围限制时，不得因维度可连接而建议按该维度拆分或筛选。拒绝原因和替代方案不得互相矛盾；不能确认替代方案符合全部限制时，只说明限制并提出必要澄清。",
+        "reason": "根因是把技术可连接维度当成业务许可；追加通用限制优先与替代方案同等校验。保留冻结期望，同库同题复验8题，非只回测失败题。"
       }
     }
   ]
