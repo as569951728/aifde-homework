@@ -4,9 +4,7 @@ from functools import lru_cache
 from collections import Counter
 import json, hashlib
 APP=Path(__file__).resolve().parent
-ROOT=APP.parent/'实操工程-v3'
-OLD=APP.parent/'实操工程'
-INBOX=OLD/'work/evidence-inbox-20261201-run02'
+ROOT=APP.parent if (APP.parent/'customer/w05/solution.py').is_file() else APP.parent/'实操工程-v4'
 def read(p): return json.loads(Path(p).read_text())
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
@@ -54,20 +52,33 @@ def historical(cid):
 
 @lru_cache
 def issues():
-    records=read(INBOX/'config.json')['issues']; result=[]
+    records=read(ROOT/'acceptance/issue-register-base.json')['issues']; result=[]
     for r in records:
         p=r['original_payload'];kind=r['kind'];raw=p.get('raw',{})
         quote=p.get('quote') or p.get('原文') or p.get('reason') or raw.get('summary') or ''
         if kind=='隔离订单':
             quote=f"{p.get('reason','')}；实付 {raw.get('amt_pay','?')} 元，退款 {raw.get('amt_rfd','?')} 元"
-            handling='V3 已隔离，未进入当前可用订单计算；原值及来源保留，尚无经采用的新凭据。'
+            handling='V4 已重新核对隔离，未进入当前可用订单计算；原值及来源保留，尚无经采用的新凭据。'
         else: handling=r['current_handling']
         result.append(dict(id=r['issue_id'],kind=kind,source_ids=r['source_ids'],reference=r['original_reference'],quote=quote,owner=r.get('coordinator','待明确'),state='pending_evidence',handling=handling,question=p.get('question') or p.get('gap') or p.get('核查事项') or '补充可定位且在参考时点有效的依据；有更正时标明替代关系。',original=r))
+    group=read(ROOT/'acceptance/identity-handoff/identity-group.json')
+    if group['issue_count']:
+        result.append(dict(id=group['issue_id'],kind=group['kind'],source_ids=[],
+            reference='acceptance/identity-handoff/identity-accounts.csv（逐账户定位）',
+            quote=f"{group['account_count']:,} 个身份未决来源账户；{group['accepted_order_count']:,} 条已纳入财务计算的关联订单。",
+            owner=group['coordinator'],state='pending_evidence',
+            handling='按一组交接、按账户子项核验；运营排除与身份结论分开，未取得新增材料，不关闭。',
+            question=group['question'],original={'original_payload':group},account_count=group['account_count']))
     return result
 
 def resolution(row):
     kind=row['kind'];p=row['original']['original_payload']
     common=['按问题登记原文、来源账户、来源位置、文件哈希、确认时间、状态及版本；更正须明确替代哪条记录。','项目组核验材料、有效时点及覆盖范围；缺证或可信依据冲突时继续待核。','在独立新批次采用通过核验的材料；重新准备并绑定数据，保留旧版及原始记录。','对受影响指标、最近有效购买、名单分组及未变化范围逐项对账；差异未解释不得启用。','复核人确认对账后启用本次新批次；逐个检查缺口是否全部解决再关闭，有新冲突则重开。']
+    if kind=='身份待核分组':
+        return dict(title='身份未决账户分组交接',implemented=False,
+            support='已生成逐账户来源与依据明细；该分组不能整组导入为确认或关闭。既有两端账户核查更正仅覆盖已实现的合同类型。',
+            needed='先由老周协调定位具体账户补证；记录原始凭据、确认时间和明确替代关系。无材料账户继续待核。',
+            impact='核验通过后判断是否适配现有采用入口；超出范围先补设计和测试。新批次对账身份分组、来源订单、统计对象、消费与名单；不得将 12001 桶直接认定为自然人。',steps=common)
     if kind=='隔离订单' and p.get('group')=='T01':
         return dict(title='超额退款更正',implemented=True,support='后端已支持：现有 CRM 账户的退款金额更正；在独立批次执行。',needed='可定位订单的原始凭据／更正记录，正确实付与退款、确认依据、确认状态、明确替代关系和版本。',impact='重算订单净额、窗口消费、最近有效购买和候选／待核分组；金额以分对账。TXN-001 的订单日为 2024-09-19，不在本轮近 12 个月窗口内，不能直接套用练习中增加 80 元的结果。',steps=common)
     if kind=='隔离订单':
@@ -80,8 +91,8 @@ def resolution(row):
 
 def totals():
     counts=Counter(x['kind'] for x in issues())
-    return dict(reference_date='2026-09-01',data_version='qinghe-w05-v2.0-candidate.2',runtime='V3 / 交付包 V3.1',
+    return dict(reference_date='2026-09-01',data_version='qinghe-w05-v2.0-candidate.2',runtime='V4 / 老师点评修订',
       orders={'total':195924,'parts':[{'name':'已进入计算','count':195336},{'name':'隔离订单','count':252},{'name':'完全重复导出行','count':336}], 'quarantine':[{'name':'退款大于实付','count':84},{'name':'缺来源账户','count':168}]},
       sources={'total':163666,'union':14076,'parts':[{'name':'身份未决','count':12001},{'name':'既有意愿待核','count':144},{'name':'备注待核','count':1935}],'overlap':4},
       issues={'total':len(issues()),'parts':[{'name':k,'count':v} for k,v in counts.items()]},business_signoff=False,real_cases_closed=0,
-      scope_note='跟踪事项数不等于会员人数。账户维度三类存在重叠，使用去重并集；不能将订单、账户、事项混作同一分母。')
+      scope_note='新增身份核对分组 1 项覆盖 12,001 个账户，逐账户明细另列；原 2,350 项保持。跟踪事项数不等于会员人数。账户维度三类存在重叠，使用去重并集；不能将订单、账户、事项混作同一分母。')

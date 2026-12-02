@@ -6,12 +6,18 @@ from store import Store
 class DataTests(unittest.TestCase):
     def test_complete_register_and_denominators(self):
         rows = issues()
-        self.assertEqual(len(rows), 2350)
-        self.assertEqual(len({x['id'] for x in rows}), 2350)
+        self.assertEqual(len(rows), 2351)
+        self.assertEqual(len({x['id'] for x in rows}), 2351)
         self.assertEqual(totals()['orders']['total'], 195924)
         self.assertEqual(sum(x['count'] for x in totals()['orders']['parts']), 195924)
         self.assertEqual(totals()['sources']['union'], 14076)
         self.assertTrue(all(x['state'] == 'pending_evidence' for x in rows))
+
+    def test_identity_group_is_linked_and_not_adopted(self):
+        group=next(x for x in issues() if x['id']=='IDENTITY-G001')
+        self.assertEqual(group['account_count'],12001)
+        self.assertFalse(resolution(group)['implemented'])
+        self.assertEqual(totals()['issues']['total'],2351)
 
     def test_current_state_not_stale_interview_execution_state(self):
         row = next(x for x in issues() if x['id'] == 'TXN-001')
@@ -52,16 +58,16 @@ class StoreTests(unittest.TestCase):
     def test_a2_requires_successful_original_a1(self):
         with self.assertRaises(ValueError): self.make(case='A2')
         a=self.make(text='custom')
-        self.store.finish(a['id'], {'status':'completed','session_id':'s','result':{'status':'completed'}})
+        self.store.finish(a['id'], {'status':'completed','session_id':'s','result':{'status':'completed','validation_passed':True,'validation_code':'GROUNDED'}})
         with self.assertRaises(ValueError): self.make(case='A2', parent=a['id'], token='second')
     def test_a2_reuses_exact_session(self):
-        a=self.make(); self.store.finish(a['id'], {'status':'completed','session_id':'session-a','result':{'status':'completed'}})
+        a=self.make(); self.store.finish(a['id'], {'status':'completed','session_id':'session-a','result':{'status':'completed','validation_passed':True,'validation_code':'GROUNDED'}})
         b=self.make(case='A2',parent=a['id'],token='two')
         self.assertEqual(b['session_id'],'session-a')
     def test_review_requires_actual_result_and_all_checks(self):
         a=self.make()
         with self.assertRaises(ValueError): self.store.review(a['id'],'通过','tester','ok',[])
-        self.store.finish(a['id'], {'status':'completed','result':{'status':'completed'}})
+        self.store.finish(a['id'], {'status':'completed','result':{'status':'completed','validation_passed':True,'validation_code':'GROUNDED'}})
         with self.assertRaises(ValueError): self.store.review(a['id'],'通过','tester','ok',[])
         expected=next(c for c in catalog() if c['id']=='A1')['expected']
         r=self.store.review(a['id'],'通过','tester','已对照原始证据',list(range(len(expected))))
@@ -95,7 +101,7 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(stored['response'],response)
     def test_data_pending_is_a_valid_result_not_network_failure(self):
         a=self.make()
-        response={'status':'incomplete','result':{'status':'incomplete','summary':'待核：渠道范围缺少确认，已有明确禁止仍保留。'}}
+        response={'status':'incomplete','result':{'status':'incomplete','summary':'待核：渠道范围缺少确认，已有明确禁止仍保留。','validation_passed':True,'validation_code':'GROUNDED'}}
         self.store.finish(a['id'],response)
         self.assertEqual(self.store.get(a['id'])['state'],'completed')
         checks=list(range(len(next(c for c in catalog() if c['id']=='A1')['expected'])))

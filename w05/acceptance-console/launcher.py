@@ -7,7 +7,7 @@ from pathlib import Path
 import argparse, fcntl, getpass, http.client, json, os, subprocess, sys, time
 APP = Path(__file__).resolve().parent
 WORK = APP / 'work'
-PORT = 8781
+PORT = 8782
 
 def prepare_credentials(restarting=False):
     if os.environ.get('DEEPSEEK_API_KEY') or os.environ.get('FDE_MODEL_KEY'):

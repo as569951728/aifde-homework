@@ -12,6 +12,13 @@ def classify_run(r):
     """
     response=r.get('response') or {}
     result=response.get('result') or {}
+    # Business 'incomplete' / 'refused' may be the correct grounded answer.
+    # A fallback generated after validation failure is never acceptance evidence.
+    valid=(isinstance(result,dict) and result.get('validation_passed') is True
+           and result.get('validation_code')=='GROUNDED' and 'model_claim' not in result
+           and response.get('status') in ['completed','incomplete','refused']
+           and result.get('status') in ['completed','incomplete','refused'])
+    r={**r,'acceptance_eligible':bool(r['state']=='completed' and valid and r.get('original_prompt'))}
     code=result.get('summary','')
     if r['state']=='completed' and isinstance(code,str) and re.fullmatch(r'MODEL_[A-Z0-9_]+',code):
         r={**r,'state':'failed','error_code':code}
@@ -19,6 +26,10 @@ def classify_run(r):
             r['error']='DeepSeek 连接失败或请求超时（'+code+'）。本次没有形成可验收结果。请先重试；若持续失败，请在启动终端运行 ./start.command --restart，刷新页面后重跑。原始记录已保留。'
         else:
             r['error']='DeepSeek 调用未完成（'+code+'），本次不能记录通过。请检查模型配置后重跑；原始记录已保留。'
+    elif r['state']=='completed' and not valid:
+        r={**r,'state':'failed','acceptance_eligible':False,
+           'error_code':result.get('validation_code') or 'VALIDATION_MISSING',
+           'error':'本次答案未通过依据与格式校验，不能记录通过。原始答复及拦截原因已保留，请检查后重跑。'}
     return r
 class Store:
     def __init__(self,path):
@@ -75,6 +86,7 @@ class Store:
         if not isinstance(checked,list) or any(type(i)!=int or i<0 or i>=len(case['expected']) for i in checked): raise ValueError('核对项目无效')
         if r['state'] in ['running','queued']: raise ValueError('请等待实际运行结果后记录验收')
         if decision=='通过':
+            if not r.get('acceptance_eligible'): raise ValueError('只有原题且通过 GROUNDED 校验的实际答案才能记录通过')
             response=r.get('response') or {}; result=response.get('result') or {}
             if r['state']!='completed' or response.get('status') in ['error','failed'] or result.get('status') in ['error','failed'] or not result: raise ValueError('运行失败或没有结果不能记录通过')
             if not r['original_prompt']: raise ValueError('修改后的问题不能使用原题预期验收为通过；请恢复原题重跑')

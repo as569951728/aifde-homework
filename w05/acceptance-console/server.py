@@ -23,8 +23,8 @@ def run_agent(store,id):
             env=launcher.configured_environment(os.environ)
             from fde_product.w05.binding import bind
             from fde_product.business import import_sample
-            home=WORK/'agent-home'
-            if not (home/'member-binding.json').exists():bind(ROOT/'work/prepared-v3',home,ROOT/'customer/w05/solution.py')
+            home=WORK/'agent-home-v4'
+            if not (home/'member-binding.json').exists():bind(ROOT/'work/prepared-v4',home,ROOT/'customer/w05/solution.py')
             if not (home/'sample.sqlite').exists():import_sample(ROOT/'sample_data',home/'sample.sqlite')
             adapter=module('console_current_adapter',ROOT/'customer/w05/agent_adapter_current.py')
             from fde_product.models import CompatibleModel
@@ -58,6 +58,7 @@ class Handler(BaseHTTPRequestHandler):
                 cid=u.path.split('/')[-1]
                 if cid not in {x['id'] for x in catalog()}:raise ValueError('案例不存在')
                 return self.send(200,historical(cid))
+            if u.path=='/api/identity-accounts.csv':return self.send(200,(ROOT/'acceptance/identity-handoff/identity-accounts.csv').read_bytes(),'text/csv; charset=utf-8')
             if u.path=='/api/issues':
                 rows=issues();kind=q.get('kind',[''])[0];keyword=q.get('keyword',[''])[0].lower()
                 rows=[x for x in rows if (not kind or x['kind']==kind) and (not keyword or keyword in json.dumps(x,ensure_ascii=False).lower())]
@@ -111,7 +112,7 @@ class Handler(BaseHTTPRequestHandler):
         except Exception:return self.send(500,{'error':'处理失败；没有形成有效验收结论'})
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--port',type=int,default=8781);args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--port',type=int,default=8782);args=p.parse_args()
     server=ThreadingHTTPServer(('127.0.0.1',args.port),Handler);server.store=Store(WORK/'console.sqlite');server.store.recover();server.lab=Lab(WORK);server.lab.recover();server.pool=ThreadPoolExecutor(max_workers=1);server.submitted=set();server.jobs_lock=threading.Lock();server.stopping=False
     print(f'W05 acceptance console: http://127.0.0.1:{args.port}/',flush=True)
     try:server.serve_forever()

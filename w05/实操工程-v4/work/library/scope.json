@@ -1,0 +1,22 @@
+{
+  "customer": "青禾",
+  "statistics_unit": "当前按已核实统一会员与未决来源独立财务桶统计；财务实体数不等于精确自然人数，自然人数仍待核。订单按订单笔数，金额以整数分保存；比率、均额按原定义。",
+  "scope": "W05已提供CRM与旧POS，本轮工作数据覆盖[2024-09-01,2026-09-01)，Asia/Shanghai；超额退款、缺来源账户订单隔离，重复行留证。运营排除不删除财务记录；更早历史、POS注册门店、注册日期和卡务、商品明细未知，不当零。输入库已修订，不代表正式prepare/bind、最终名单或验收完成。",
+  "business_model": "docs/w05/business_model.md",
+  "report": "artifacts/w05/mvp_v1_report.json",
+  "grain_version": "w05-verified-person-and-unresolved-source-1",
+  "cohort_rules": {
+    "reference_date": "2026-09-01",
+    "window": [
+      "2025-09-01",
+      "2026-09-01"
+    ],
+    "window_bounds": "start_inclusive_end_exclusive",
+    "minimum_net_cents": 300000,
+    "dormant_days_gte": 60,
+    "effective_purchase": "status='paid' and paid_cents>refund_cents",
+    "no_record_means_dormant": false,
+    "self_report_is_verified_order": false,
+    "implementation": "最近有效购买是会员服务条件，不新增或替换38项指标；现有query_impact仅检查隔离影响。"
+  }
+}

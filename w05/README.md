@@ -1,14 +1,14 @@
 # W05 全量代码：会员身份关联与运营助手
 
-当前实现为 V3，包含后端平台、客户适配规则、LinkML、测试、模板、工具、指标配置与 Ant Design Pro 演示台。接续原仓库 `w01`–`w04` 的分周结构。
+当前实现为 V4，包含后端平台、客户适配规则、LinkML、测试、模板、工具、指标配置与 Ant Design Pro 演示台。接续原仓库 `w01`–`w04` 的分周结构。
 
 ## 代码入口
 
-- [客户身份、属性、限制与补证采用](实操工程-v3/customer/w05/)
-- [共享平台与业务工具](实操工程-v3/platform/)
-- [运行、测试和导出 CLI](实操工程-v3/tools/)
-- [全部后端测试与夹具](实操工程-v3/tests/)
-- [指标库配置](实操工程-v3/work/library/)
+- [客户身份、属性、限制与补证采用](实操工程-v4/customer/w05/)
+- [共享平台与业务工具](实操工程-v4/platform/)
+- [运行、测试和导出 CLI](实操工程-v4/tools/)
+- [全部后端测试与夹具](实操工程-v4/tests/)
+- [指标库配置](实操工程-v4/work/library/)
 - [React / Ant Design Pro 前端与本地服务](acceptance-console/)
 - [代码文件哈希清单](SOURCE-MANIFEST.json)
 
@@ -32,28 +32,34 @@ python3.11 restore_inputs.py --source /path/to/original/AIFDE/W05
 需要 Python 3.11 和 Node.js / npm。在 `w05` 目录执行：
 
 ```sh
-cd 实操工程-v3
+cd 实操工程-v4
 python3.11 -m venv .venv
 .venv/bin/python -m pip install -r requirements-w05.lock.txt
-.venv/bin/python tools/w05.py prepare --input requests/prepare.json --output work/prepared-v3
-.venv/bin/python tools/w05.py bind --input requests/bind.json --output work/bind-v3.json
-.venv/bin/python tools/product.py init --home work/home-v3
+.venv/bin/python tools/w05.py prepare --input requests/prepare.json --output work/prepared-v4
+.venv/bin/python tools/w05.py bind --input requests/bind.json --output work/bind-v4.json
+.venv/bin/python tools/product.py init --home work/home-v4
 .venv/bin/python tools/w05_tests.py --output work/test-results-fresh
 cd ../acceptance-console
 npm ci
 npm run build
-../实操工程-v3/.venv/bin/python -m unittest -v test_console.py test_lifecycle.py test_launcher.py
+../实操工程-v4/.venv/bin/python -m unittest discover -p 'test_*.py' -v
 ./start.command
 ```
 
 准备、绑定及测试输出使用新目录，不覆盖旧批次。模型使用 DeepSeek，通过本机环境 `DEEPSEEK_API_KEY` 或 `FDE_MODEL_KEY` 配置；启动终端未配置时会提示隐式输入，密钥不写入文件。
 
-页面：`http://127.0.0.1:8781/`。空闲时用 `./start.command --restart` 重启。`start-local.command` 专供原作者 Mac 的 `127.0.0.1:7897` 代理；其他机器用自己的网络配置和 `start.command`。Codex 临时执行代理不能作为长期后台网络。
+页面：`http://127.0.0.1:8782/`。空闲时用 `./start.command --restart` 重启。`start-local.command` 专供原作者 Mac 的 `127.0.0.1:7897` 代理；其他机器用自己的网络配置和 `start.command`。Codex 临时执行代理不能作为长期后台网络。
 
 新克隆从空运行记录开始；`verify_http.py` 面向已完成案例和合成练习的实例，不是空数据库启动测试。原本机验收记录不随代码导入。
 
 ## 验证与边界
 
-发布前在独立复制目录、同版本本机输入与锁定依赖下，后端 494 项测试通过、演示台 19 项测试通过，TypeScript / Vite 构建通过。代码逐文件保持对应哈希；不将此验证表述为无数据条件下的运行或全新操作系统安装。
+发布前在独立复制目录、同版本本机输入与锁定依赖下，后端 504 项测试通过、演示台 30 项测试通过，TypeScript / Vite 构建通过。代码逐文件保持对应哈希；不将此验证表述为无数据条件下的运行或全新操作系统安装。
 
 现有采用能力覆盖范围内的 CRM 退款更正、已有账户端点身份核查更正、原条目联系渠道确认。迁移更正、缺账户补入、其他备注采用和跨运行统一看板继续列为后续能力。技术测试、个人验收、课程批改和正式业务签署分别记录。
+
+## 本次 V4 修订
+
+验收记录要求原题且 validation_passed 为真正布尔 true、validation_code 为 GROUNDED；被拦截的降级答案不可通过，正确待核和拒绝可按预期验收。姓名字段增加 NA/N/A 缺失标记边界；新增身份待核分组生成工具。旧V3源码保留，V4从新目录准备并绑定，演示台切换8782。
+
+原工程已完成119项原生核对、2题各3次DeepSeek实测与20项公开检查；这些是指定范围证据，不代表任意自然语言覆盖或业务签署。完整执行记录和业务交接留在本机。

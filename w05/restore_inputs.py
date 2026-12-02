@@ -40,7 +40,7 @@ def restore(source,destination,items):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--source',type=Path,required=True,help='Original local W05 directory containing 实操工程-v3')
+    parser.add_argument('--source',type=Path,required=True,help='Original local W05 directory containing 实操工程-v4')
     args=parser.parse_args();root=Path(__file__).resolve().parent
     manifest=json.loads((root/'LOCAL-INPUTS.json').read_text())
     print(json.dumps({'restored':restore(args.source,root,manifest['inputs']),'network_used':False}))
