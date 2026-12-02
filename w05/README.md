@@ -1,0 +1,59 @@
+# W05 全量代码：会员身份关联与运营助手
+
+当前实现为 V3，包含后端平台、客户适配规则、LinkML、测试、模板、工具、指标配置与 Ant Design Pro 演示台。接续原仓库 `w01`–`w04` 的分周结构。
+
+## 代码入口
+
+- [客户身份、属性、限制与补证采用](实操工程-v3/customer/w05/)
+- [共享平台与业务工具](实操工程-v3/platform/)
+- [运行、测试和导出 CLI](实操工程-v3/tools/)
+- [全部后端测试与夹具](实操工程-v3/tests/)
+- [指标库配置](实操工程-v3/work/library/)
+- [React / Ant Design Pro 前端与本地服务](acceptance-console/)
+- [代码文件哈希清单](SOURCE-MANIFEST.json)
+
+本次公开范围为代码、测试、模板、规则配置、依赖锁文件与运行说明。业务数据、逐条核验材料、验收记录、交接清单、课程 ZIP、活动数据库、凭据和本机环境保留在本地。
+
+## 恢复本机输入
+
+代码保留现有文件接口；需要数据的测试、准备流程及演示页面，先恢复同版输入。`LOCAL-INPUTS.json` 只记录相对路径、文件大小与哈希，不含数据正文。
+
+从仓库根目录执行，将示例路径替换成原本机 W05 工作目录：
+
+```sh
+cd w05
+python3.11 restore_inputs.py --source /path/to/original/AIFDE/W05
+```
+
+恢复工具只从本机复制，先核对整批哈希，缺文件或版本不符会停止；已有不同内容不会被覆盖。若没有原本机输入，应先取得同版课程材料并按原流程生成对应输入。不要以空文件替代缺失依据。
+
+## 安装、重建、运行
+
+需要 Python 3.11 和 Node.js / npm。在 `w05` 目录执行：
+
+```sh
+cd 实操工程-v3
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r requirements-w05.lock.txt
+.venv/bin/python tools/w05.py prepare --input requests/prepare.json --output work/prepared-v3
+.venv/bin/python tools/w05.py bind --input requests/bind.json --output work/bind-v3.json
+.venv/bin/python tools/product.py init --home work/home-v3
+.venv/bin/python tools/w05_tests.py --output work/test-results-fresh
+cd ../acceptance-console
+npm ci
+npm run build
+../实操工程-v3/.venv/bin/python -m unittest -v test_console.py test_lifecycle.py test_launcher.py
+./start.command
+```
+
+准备、绑定及测试输出使用新目录，不覆盖旧批次。模型使用 DeepSeek，通过本机环境 `DEEPSEEK_API_KEY` 或 `FDE_MODEL_KEY` 配置；启动终端未配置时会提示隐式输入，密钥不写入文件。
+
+页面：`http://127.0.0.1:8781/`。空闲时用 `./start.command --restart` 重启。`start-local.command` 专供原作者 Mac 的 `127.0.0.1:7897` 代理；其他机器用自己的网络配置和 `start.command`。Codex 临时执行代理不能作为长期后台网络。
+
+新克隆从空运行记录开始；`verify_http.py` 面向已完成案例和合成练习的实例，不是空数据库启动测试。原本机验收记录不随代码导入。
+
+## 验证与边界
+
+发布前在独立复制目录、同版本本机输入与锁定依赖下，后端 494 项测试通过、演示台 19 项测试通过，TypeScript / Vite 构建通过。代码逐文件保持对应哈希；不将此验证表述为无数据条件下的运行或全新操作系统安装。
+
+现有采用能力覆盖范围内的 CRM 退款更正、已有账户端点身份核查更正、原条目联系渠道确认。迁移更正、缺账户补入、其他备注采用和跨运行统一看板继续列为后续能力。技术测试、个人验收、课程批改和正式业务签署分别记录。

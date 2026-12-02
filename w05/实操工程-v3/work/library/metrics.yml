@@ -1,0 +1,447 @@
+version: 2
+semantic_models:
+- name: orders
+  model: ref('orders_enriched')
+  defaults:
+    agg_time_dimension: ordered_at
+  entities:
+  - name: order
+    type: primary
+    expr: order_id
+  - name: member
+    type: foreign
+    expr: member_id
+  - name: store
+    type: foreign
+    expr: store_id
+  dimensions:
+  - name: ordered_at
+    type: time
+    expr: ordered_at
+    type_params:
+      time_granularity: day
+  - name: channel
+    type: categorical
+    expr: channel
+  - name: status
+    type: categorical
+    expr: status
+  measures:
+  - name: order_count_measure
+    expr: order_id
+    agg: count
+  - name: paid_order_count_measure
+    expr: case when status = 'paid' then order_id end
+    agg: count
+  - name: valid_order_count_measure
+    expr: case when status = 'paid' and paid_cents - refund_cents > 0 then order_id
+      end
+    agg: count
+  - name: cancelled_order_count_measure
+    expr: case when status = 'cancelled' then order_id end
+    agg: count
+  - name: refund_order_count_measure
+    expr: case when status = 'paid' and refund_cents > 0 then order_id end
+    agg: count
+  - name: partial_refund_order_count_measure
+    expr: case when status = 'paid' and refund_cents > 0 and refund_cents < paid_cents
+      then order_id end
+    agg: count
+  - name: full_refund_order_count_measure
+    expr: case when status = 'paid' and paid_cents > 0 and refund_cents = paid_cents
+      then order_id end
+    agg: count
+  - name: payment_cents_measure
+    expr: case when status = 'paid' then paid_cents else 0 end
+    agg: sum
+  - name: refund_cents_measure
+    expr: case when status = 'paid' then refund_cents else 0 end
+    agg: sum
+  - name: net_sales_cents_measure
+    expr: case when status = 'paid' then paid_cents - refund_cents else 0 end
+    agg: sum
+  - name: gross_cents_measure
+    expr: case when status = 'paid' then gross_cents else 0 end
+    agg: sum
+  - name: discount_cents_measure
+    expr: case when status = 'paid' then gross_cents - paid_cents else 0 end
+    agg: sum
+  - name: buyer_count_measure
+    expr: case when status = 'paid' and paid_cents - refund_cents > 0 then member_id
+      end
+    agg: count_distinct
+  - name: refund_buyer_count_measure
+    expr: case when status = 'paid' and refund_cents > 0 then member_id end
+    agg: count_distinct
+  - name: selling_store_count_measure
+    expr: case when status = 'paid' and paid_cents - refund_cents > 0 then store_id
+      end
+    agg: count_distinct
+  - name: valid_order_items_measure
+    expr: case when status = 'paid' and paid_cents - refund_cents > 0 then quantity
+      else 0 end
+    agg: sum
+  - name: first_buyer_count_measure
+    expr: case when is_first_valid_order then member_id end
+    agg: count_distinct
+  - name: first_order_sales_cents_measure
+    expr: case when is_first_valid_order then net_sales_cents else 0 end
+    agg: sum
+  - name: first_order_count_measure
+    expr: case when is_first_valid_order then order_id end
+    agg: count
+  - name: repeat_order_count_measure
+    expr: case when is_repeat_valid_order then order_id end
+    agg: count
+  description: 本批接受的CRM/POS订单；订单粒度保持，member_id指已核统一会员或未决来源独立财务桶；隔离不入表。
+- name: members
+  model: ref('members')
+  defaults:
+    agg_time_dimension: registered_at
+  entities:
+  - name: member
+    type: primary
+    expr: member_id
+  - name: home_store
+    type: foreign
+    expr: home_store_id
+  dimensions:
+  - name: registered_at
+    type: time
+    expr: registered_at
+    type_params:
+      time_granularity: day
+  - name: tier
+    type: categorical
+    expr: tier
+  measures:
+  - name: new_member_count_measure
+    expr: member_id
+    agg: count
+  description: 一行一个当前财务实体，包含已核实统一会员与未决来源独立财务桶；不能据行数认定精确自然人数。
+- name: order_store
+  model: ref('stores')
+  entities:
+  - name: store
+    type: primary
+    expr: store_id
+  dimensions:
+  - name: region
+    type: categorical
+    expr: region
+  - name: store_name
+    type: categorical
+    expr: store_name
+  measures: []
+  description: 订单发生的成交门店，不能替代来源账户注册门店。
+- name: home_store
+  model: ref('stores')
+  entities:
+  - name: home_store
+    type: primary
+    expr: store_id
+  dimensions:
+  - name: region
+    type: categorical
+    expr: region
+  - name: store_name
+    type: categorical
+    expr: store_name
+  measures: []
+  description: 唯一已知来源注册门店代表属性；多门店与未知为NULL；不是购买门店，全部注册关系另查会员服务。
+- name: monthly_member_order_summary
+  model: ref('monthly_member_order_summary')
+  defaults:
+    agg_time_dimension: month_start
+  entities:
+  - name: monthly_member_order
+    type: primary
+    expr: member_id || '|' || cast(month_start as varchar)
+  - name: member
+    type: foreign
+    expr: member_id
+  dimensions:
+  - name: month_start
+    type: time
+    expr: month_start
+    type_params:
+      time_granularity: month
+  measures:
+  - name: monthly_buyer_count_measure
+    expr: member_id
+    agg: count
+  - name: monthly_repeat_buyer_count_measure
+    expr: case when valid_order_count >= 2 then member_id end
+    agg: count
+  description: 当前财务实体—自然月有效订单汇总，按已覆盖跨来源记录合计，不跨月直接相加人数。
+- name: monthly_paid_member_summary
+  model: ref('monthly_paid_member_summary')
+  defaults:
+    agg_time_dimension: month_start
+  entities:
+  - name: monthly_paid_member
+    type: primary
+    expr: member_id || '|' || cast(month_start as varchar)
+  - name: member
+    type: foreign
+    expr: member_id
+  dimensions:
+  - name: month_start
+    type: time
+    expr: month_start
+    type_params:
+      time_granularity: month
+  measures:
+  - name: monthly_paid_buyer_count_measure
+    expr: case when is_paid_eligible then member_id end
+    agg: count
+  - name: monthly_paid_order_count_measure
+    expr: case when is_paid_eligible then valid_order_count else 0 end
+    agg: sum
+  - name: monthly_paid_sales_cents_measure
+    expr: case when is_paid_eligible then net_sales_cents else 0 end
+    agg: sum
+  - name: monthly_paid_repeat_buyer_count_measure
+    expr: case when is_paid_eligible and valid_order_count >= 2 then member_id end
+    agg: count
+  description: 按当前财务实体的月末本期月报资格筛选月汇总，不按卡重复；缺失卡务不据此认定没有资格。
+metrics:
+- name: order_count
+  label: 创建订单数
+  description: 按下单日期统计全部订单，每个订单号一次，包含取消单。
+  type: simple
+  type_params:
+    measure: order_count_measure
+- name: paid_order_count
+  label: 支付订单数
+  description: 状态为 paid 的订单数，包括后来全部退款的订单。
+  type: simple
+  type_params:
+    measure: paid_order_count_measure
+- name: valid_order_count
+  label: 有效订单数
+  description: paid 且实付减退款大于零的订单数；取消和全退不计。
+  type: simple
+  type_params:
+    measure: valid_order_count_measure
+- name: cancelled_order_count
+  label: 取消订单数
+  description: 状态为 cancelled 的订单数。
+  type: simple
+  type_params:
+    measure: cancelled_order_count_measure
+- name: refund_order_count
+  label: 退款订单数
+  description: paid 且退款金额大于零的订单数，包括部分退款与全部退款。
+  type: simple
+  type_params:
+    measure: refund_order_count_measure
+- name: partial_refund_order_count
+  label: 部分退款订单数
+  description: paid 且退款大于零且小于实付金额的订单数。
+  type: simple
+  type_params:
+    measure: partial_refund_order_count_measure
+- name: full_refund_order_count
+  label: 全额退款订单数
+  description: paid 且实付大于零、退款等于实付的订单数。
+  type: simple
+  type_params:
+    measure: full_refund_order_count_measure
+- name: payment_cents
+  label: 实付金额
+  description: paid 订单实付金额合计，尚未扣退款；单位分。
+  type: simple
+  type_params:
+    measure: payment_cents_measure
+- name: refund_cents
+  label: 退款金额
+  description: paid 订单退款金额合计，按原订单下单日期归属；单位分。
+  type: simple
+  type_params:
+    measure: refund_cents_measure
+- name: net_sales_cents
+  label: 净销售额
+  description: 已覆盖CRM和POS的paid订单实付减退款后合计；取消单不计，超额退款及缺来源账户订单先隔离；按原订单下单日期归属，单位分。按member_id查询时跨已关联来源、门店和渠道合计；缺口不补零。
+  type: simple
+  type_params:
+    measure: net_sales_cents_measure
+- name: gross_cents
+  label: 支付订单原价金额
+  description: paid 订单折扣前原价金额合计；单位分。
+  type: simple
+  type_params:
+    measure: gross_cents_measure
+- name: discount_cents
+  label: 优惠金额
+  description: paid 订单原价减实付的金额合计；退款不冲减原优惠金额；单位分。
+  type: simple
+  type_params:
+    measure: discount_cents_measure
+- name: buyer_count
+  label: 购买财务实体数
+  description: 统计窗口内有有效订单的当前财务实体，按member_id去重。当前按已核实统一会员与未决来源独立财务桶统计；财务实体数不等于精确自然人数，自然人数仍待核。
+  type: simple
+  type_params:
+    measure: buyer_count_measure
+- name: refund_buyer_count
+  label: 退款会员数
+  description: 统计窗口内paid且退款大于零订单关联的当前财务实体去重数；包括部分与全额退款。当前按已核实统一会员与未决来源独立财务桶统计；财务实体数不等于精确自然人数，自然人数仍待核。
+  type: simple
+  type_params:
+    measure: refund_buyer_count_measure
+- name: selling_store_count
+  label: 成交门店数
+  description: 窗口内至少有一笔有效订单的不同订单归属门店数。
+  type: simple
+  type_params:
+    measure: selling_store_count_measure
+- name: valid_order_items
+  label: 有效订单商品件数
+  description: 有效订单中的原始购买件数合计；不是净商品销量。
+  type: simple
+  type_params:
+    measure: valid_order_items_measure
+- name: avg_order_value
+  label: 有效订单均额
+  description: 净销售额除以有效订单数。
+  type: ratio
+  type_params:
+    numerator: net_sales_cents
+    denominator: valid_order_count
+- name: avg_buyer_value
+  label: 购买会员人均消费
+  description: 净销售额除以购买财务实体数；分母为零时未定义。当前按已核实统一会员与未决来源独立财务桶统计；财务实体数不等于精确自然人数，自然人数仍待核。
+  type: ratio
+  type_params:
+    numerator: net_sales_cents
+    denominator: buyer_count
+- name: purchase_frequency
+  label: 购买频次
+  description: 有效订单数除以购买财务实体数；分母为零时未定义。当前按已核实统一会员与未决来源独立财务桶统计；财务实体数不等于精确自然人数，自然人数仍待核。
+  type: ratio
+  type_params:
+    numerator: valid_order_count
+    denominator: buyer_count
+- name: refund_amount_rate
+  label: 退款金额占比
+  description: 退款金额除以实付金额。
+  type: ratio
+  type_params:
+    numerator: refund_cents
+    denominator: payment_cents
+- name: cancel_rate
+  label: 取消率
+  description: 取消订单数除以创建订单数。
+  type: ratio
+  type_params:
+    numerator: cancelled_order_count
+    denominator: order_count
+- name: refund_order_rate
+  label: 退款订单率
+  description: 退款订单数除以支付订单数。
+  type: ratio
+  type_params:
+    numerator: refund_order_count
+    denominator: paid_order_count
+- name: discount_rate
+  label: 优惠率
+  description: 优惠金额除以支付订单原价金额。
+  type: ratio
+  type_params:
+    numerator: discount_cents
+    denominator: gross_cents
+- name: items_per_order
+  label: 单均商品件数
+  description: 有效订单商品件数除以有效订单数。
+  type: ratio
+  type_params:
+    numerator: valid_order_items
+    denominator: valid_order_count
+- name: new_member_count
+  label: 注册会员数
+  description: 按当前财务实体的来源CRM已知入会日期最早值统计；POS独有注册日期未知，不能用建档或迁移日期代替。当前按已核实统一会员与未决来源独立财务桶统计；财务实体数不等于精确自然人数，自然人数仍待核。
+  type: simple
+  type_params:
+    measure: new_member_count_measure
+- name: first_buyer_count
+  label: 观测期首购会员数
+  description: 在已覆盖CRM/POS历史中，当前财务实体首次有效订单落入查询窗口的实体去重数；覆盖外更早历史未知，不是终身首购。当前按已核实统一会员与未决来源独立财务桶统计；财务实体数不等于精确自然人数，自然人数仍待核。
+  type: simple
+  type_params:
+    measure: first_buyer_count_measure
+- name: first_order_sales_cents
+  label: 观测期首单净销售额
+  description: 在已覆盖CRM/POS历史中，按当前财务实体归并后，以日期和订单号排序的第一笔有效订单净额；按原单日期落入窗口计，单位分；更早历史未知。
+  type: simple
+  type_params:
+    measure: first_order_sales_cents_measure
+- name: first_order_count
+  label: 观测期首单数
+  description: 在已覆盖CRM/POS历史中，按当前财务实体归并后，以日期和订单号排序的第一笔有效订单，按原单日期落入窗口计数；更早历史未知。
+  type: simple
+  type_params:
+    measure: first_order_count_measure
+- name: repeat_order_count
+  label: 观测期后续购买订单数
+  description: 当前财务实体在已覆盖CRM/POS历史中按日期、订单号排序的第二笔及以后有效订单，按原单日期落入窗口计数；更早历史未知。
+  type: simple
+  type_params:
+    measure: repeat_order_count_measure
+- name: monthly_buyer_count
+  label: 月内购买会员数
+  description: 当前财务实体在同一自然月至少一笔有效订单计一次；每实体每月至多一行，仅完整自然月、全门店、全渠道，不能跨月相加。当前按已核实统一会员与未决来源独立财务桶统计；财务实体数不等于精确自然人数，自然人数仍待核。
+  type: simple
+  type_params:
+    measure: monthly_buyer_count_measure
+- name: monthly_repeat_buyer_count
+  label: 月内复购会员数
+  description: 当前财务实体在同一自然月至少两笔有效订单计一次；跨已关联来源合计，仅完整自然月、全门店、全渠道。当前按已核实统一会员与未决来源独立财务桶统计；财务实体数不等于精确自然人数，自然人数仍待核。
+  type: simple
+  type_params:
+    measure: monthly_repeat_buyer_count_measure
+- name: monthly_repeat_rate
+  label: 月内复购率
+  description: 月内复购财务实体数除以月内购买财务实体数；分母为零时未定义，跨月按月展示，仅完整自然月、全门店、全渠道。当前按已核实统一会员与未决来源独立财务桶统计；财务实体数不等于精确自然人数，自然人数仍待核。
+  type: ratio
+  type_params:
+    numerator: monthly_repeat_buyer_count
+    denominator: monthly_buyer_count
+- name: monthly_paid_buyer_count
+  label: 月末付费会员购买人数
+  description: 以当前财务实体已提供的卡记录判断月末本期总部运营月报资格，再统计当月至少一笔有效购买的财务实体；任一合格卡即可，不按卡重复。POS未提供的卡务未知，不能认定没有卡或没有资格。当前按已核实统一会员与未决来源独立财务桶统计；财务实体数不等于精确自然人数，自然人数仍待核。
+  type: simple
+  type_params:
+    measure: monthly_paid_buyer_count_measure
+- name: monthly_paid_order_count
+  label: 月末付费会员有效订单数
+  description: 月末符合本期总部运营月报资格的当前财务实体，当月全部有效订单数；跨已关联来源合计，不按卡重复。POS缺失卡务未知；仅完整自然月、全门店、全渠道。
+  type: simple
+  type_params:
+    measure: monthly_paid_order_count_measure
+- name: monthly_paid_sales_cents
+  label: 月末付费会员净销售额
+  description: 月末符合本期总部运营月报资格的当前财务实体，当月有效订单净额合计，单位分；身份归并影响资格与订单集合，卡款不并入商品收入。POS缺失卡务未知；仅完整自然月、全门店、全渠道。
+  type: simple
+  type_params:
+    measure: monthly_paid_sales_cents_measure
+- name: monthly_paid_repeat_buyer_count
+  label: 月末付费会员复购人数
+  description: 月末符合本期总部运营月报资格且同一自然月至少两笔有效订单的当前财务实体数；不按卡重复。POS缺失卡务未知；仅完整自然月、全门店、全渠道。当前按已核实统一会员与未决来源独立财务桶统计；财务实体数不等于精确自然人数，自然人数仍待核。
+  type: simple
+  type_params:
+    measure: monthly_paid_repeat_buyer_count_measure
+- name: monthly_paid_repeat_rate
+  label: 月末付费会员复购率
+  description: 月末合格复购财务实体数除以同版合格购买财务实体数；分母零时未定义，仅完整自然月、全门店、全渠道；保留身份与POS卡务覆盖缺口。当前按已核实统一会员与未决来源独立财务桶统计；财务实体数不等于精确自然人数，自然人数仍待核。
+  type: ratio
+  type_params:
+    numerator: monthly_paid_repeat_buyer_count
+    denominator: monthly_paid_buyer_count
+- name: monthly_paid_avg_order_value
+  label: 月末付费会员订单均额
+  description: 月末合格财务实体的当月净销售额除以有效订单数；资格受身份归并影响，分母零时未定义，仅完整自然月、全门店、全渠道；POS卡务覆盖仍未知。
+  type: ratio
+  type_params:
+    numerator: monthly_paid_sales_cents
+    denominator: monthly_paid_order_count
