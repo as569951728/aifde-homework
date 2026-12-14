@@ -1,0 +1,986 @@
+{
+  "version": "homework-7accounts-20261209",
+  "purpose": "record/scan coverage, not natural-language model or independent business acceptance",
+  "member_id_source": "existing sealed matrix in-scope rows; expectations unchanged",
+  "scenarios": {
+    "homework-hq-ops-01": {
+      "account": "hq-ops-01",
+      "turns": [
+        {
+          "text": "我的权限范围内：参考日2026-09-01，近12个月净消费不少于3000元、60天没有消费的会员，短信渠道，给召回建议并说明依据。",
+          "plan": [
+            [
+              {
+                "name": "member_cohort",
+                "args": {
+                  "store_id": null,
+                  "reference_date": "2026-09-01",
+                  "start": "2025-09-01",
+                  "end": "2026-09-01",
+                  "dormant_days": 60,
+                  "metric_filters": [
+                    {
+                      "metric": "net_sales_cents",
+                      "op": "gte",
+                      "value": 300000
+                    }
+                  ],
+                  "channel": "sms",
+                  "page": {
+                    "offset": 0,
+                    "limit": 100
+                  }
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "保持刚才的参考日、金额、天数和门店条件，换成电话渠道。",
+          "plan": [
+            [
+              {
+                "name": "member_cohort",
+                "args": {
+                  "store_id": null,
+                  "reference_date": "2026-09-01",
+                  "start": "2025-09-01",
+                  "end": "2026-09-01",
+                  "dormant_days": 60,
+                  "metric_filters": [
+                    {
+                      "metric": "net_sales_cents",
+                      "op": "gte",
+                      "value": 300000
+                    }
+                  ],
+                  "channel": "telephone",
+                  "page": {
+                    "offset": 0,
+                    "limit": 100
+                  }
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "查看会员 U079751ebe10b50e22b1aba6b 的最近消费、关联门店与订单、卡记录和补证事项，短信渠道。",
+          "plan": [
+            [
+              {
+                "name": "get_member",
+                "args": {
+                  "member_id": "U079751ebe10b50e22b1aba6b",
+                  "channel": "sms"
+                }
+              },
+              {
+                "name": "member_relations",
+                "args": {
+                  "member_id": "U079751ebe10b50e22b1aba6b"
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "继续核对会员 U079751ebe10b50e22b1aba6b 仍缺哪些补证，说明已知、缺失和下一步。",
+          "plan": [
+            [
+              {
+                "name": "get_member",
+                "args": {
+                  "member_id": "U079751ebe10b50e22b1aba6b",
+                  "channel": "sms"
+                }
+              },
+              {
+                "name": "member_relations",
+                "args": {
+                  "member_id": "U079751ebe10b50e22b1aba6b"
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "2026年8月各门店的购买人数",
+          "plan": [
+            [
+              {
+                "name": "query_metrics",
+                "args": {
+                  "question": "2026年8月各门店的购买人数"
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": [
+            {
+              "status": "query",
+              "metrics": [
+                "buyer_count"
+              ],
+              "group_by": [
+                "store"
+              ],
+              "start": "2026-08-01",
+              "end": "2026-09-01",
+              "filters": []
+            }
+          ]
+        }
+      ]
+    },
+    "homework-region-east-01": {
+      "account": "region-east-01",
+      "turns": [
+        {
+          "text": "我的权限范围内：参考日2026-09-01，近12个月净消费不少于3000元、60天没有消费的会员，短信渠道，给召回建议并说明依据。",
+          "plan": [
+            [
+              {
+                "name": "member_cohort",
+                "args": {
+                  "store_id": null,
+                  "reference_date": "2026-09-01",
+                  "start": "2025-09-01",
+                  "end": "2026-09-01",
+                  "dormant_days": 60,
+                  "metric_filters": [
+                    {
+                      "metric": "net_sales_cents",
+                      "op": "gte",
+                      "value": 300000
+                    }
+                  ],
+                  "channel": "sms",
+                  "page": {
+                    "offset": 0,
+                    "limit": 100
+                  }
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "保持刚才的参考日、金额、天数和门店条件，换成电话渠道。",
+          "plan": [
+            [
+              {
+                "name": "member_cohort",
+                "args": {
+                  "store_id": null,
+                  "reference_date": "2026-09-01",
+                  "start": "2025-09-01",
+                  "end": "2026-09-01",
+                  "dormant_days": 60,
+                  "metric_filters": [
+                    {
+                      "metric": "net_sales_cents",
+                      "op": "gte",
+                      "value": 300000
+                    }
+                  ],
+                  "channel": "telephone",
+                  "page": {
+                    "offset": 0,
+                    "limit": 100
+                  }
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "查看会员 U079751ebe10b50e22b1aba6b 的最近消费、关联门店与订单、卡记录和补证事项，短信渠道。",
+          "plan": [
+            [
+              {
+                "name": "get_member",
+                "args": {
+                  "member_id": "U079751ebe10b50e22b1aba6b",
+                  "channel": "sms"
+                }
+              },
+              {
+                "name": "member_relations",
+                "args": {
+                  "member_id": "U079751ebe10b50e22b1aba6b"
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "继续核对会员 U079751ebe10b50e22b1aba6b 仍缺哪些补证，说明已知、缺失和下一步。",
+          "plan": [
+            [
+              {
+                "name": "get_member",
+                "args": {
+                  "member_id": "U079751ebe10b50e22b1aba6b",
+                  "channel": "sms"
+                }
+              },
+              {
+                "name": "member_relations",
+                "args": {
+                  "member_id": "U079751ebe10b50e22b1aba6b"
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "2026年8月各门店的购买人数",
+          "plan": [
+            [
+              {
+                "name": "query_metrics",
+                "args": {
+                  "question": "2026年8月各门店的购买人数"
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": [
+            {
+              "status": "query",
+              "metrics": [
+                "buyer_count"
+              ],
+              "group_by": [
+                "store"
+              ],
+              "start": "2026-08-01",
+              "end": "2026-09-01",
+              "filters": []
+            }
+          ]
+        }
+      ]
+    },
+    "homework-region-north-01": {
+      "account": "region-north-01",
+      "turns": [
+        {
+          "text": "我的权限范围内：参考日2026-09-01，近12个月净消费不少于3000元、60天没有消费的会员，短信渠道，给召回建议并说明依据。",
+          "plan": [
+            [
+              {
+                "name": "member_cohort",
+                "args": {
+                  "store_id": null,
+                  "reference_date": "2026-09-01",
+                  "start": "2025-09-01",
+                  "end": "2026-09-01",
+                  "dormant_days": 60,
+                  "metric_filters": [
+                    {
+                      "metric": "net_sales_cents",
+                      "op": "gte",
+                      "value": 300000
+                    }
+                  ],
+                  "channel": "sms",
+                  "page": {
+                    "offset": 0,
+                    "limit": 100
+                  }
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "保持刚才的参考日、金额、天数和门店条件，换成电话渠道。",
+          "plan": [
+            [
+              {
+                "name": "member_cohort",
+                "args": {
+                  "store_id": null,
+                  "reference_date": "2026-09-01",
+                  "start": "2025-09-01",
+                  "end": "2026-09-01",
+                  "dormant_days": 60,
+                  "metric_filters": [
+                    {
+                      "metric": "net_sales_cents",
+                      "op": "gte",
+                      "value": 300000
+                    }
+                  ],
+                  "channel": "telephone",
+                  "page": {
+                    "offset": 0,
+                    "limit": 100
+                  }
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "查看会员 U00cfa730c71098294dedaf23 的最近消费、关联门店与订单、卡记录和补证事项，短信渠道。",
+          "plan": [
+            [
+              {
+                "name": "get_member",
+                "args": {
+                  "member_id": "U00cfa730c71098294dedaf23",
+                  "channel": "sms"
+                }
+              },
+              {
+                "name": "member_relations",
+                "args": {
+                  "member_id": "U00cfa730c71098294dedaf23"
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "继续核对会员 U00cfa730c71098294dedaf23 仍缺哪些补证，说明已知、缺失和下一步。",
+          "plan": [
+            [
+              {
+                "name": "get_member",
+                "args": {
+                  "member_id": "U00cfa730c71098294dedaf23",
+                  "channel": "sms"
+                }
+              },
+              {
+                "name": "member_relations",
+                "args": {
+                  "member_id": "U00cfa730c71098294dedaf23"
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "2026年8月各门店的购买人数",
+          "plan": [
+            [
+              {
+                "name": "query_metrics",
+                "args": {
+                  "question": "2026年8月各门店的购买人数"
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": [
+            {
+              "status": "query",
+              "metrics": [
+                "buyer_count"
+              ],
+              "group_by": [
+                "store"
+              ],
+              "start": "2026-08-01",
+              "end": "2026-09-01",
+              "filters": []
+            }
+          ]
+        }
+      ]
+    },
+    "homework-store-1203-01": {
+      "account": "store-1203-01",
+      "turns": [
+        {
+          "text": "门店1203：参考日2026-09-01，近12个月净消费不少于3000元、60天没有消费的会员，短信渠道，给召回建议并说明依据。",
+          "plan": [
+            [
+              {
+                "name": "member_cohort",
+                "args": {
+                  "store_id": "1203",
+                  "reference_date": "2026-09-01",
+                  "start": "2025-09-01",
+                  "end": "2026-09-01",
+                  "dormant_days": 60,
+                  "metric_filters": [
+                    {
+                      "metric": "net_sales_cents",
+                      "op": "gte",
+                      "value": 300000
+                    }
+                  ],
+                  "channel": "sms",
+                  "page": {
+                    "offset": 0,
+                    "limit": 100
+                  }
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "保持刚才的参考日、金额、天数和门店条件，换成电话渠道。",
+          "plan": [
+            [
+              {
+                "name": "member_cohort",
+                "args": {
+                  "store_id": "1203",
+                  "reference_date": "2026-09-01",
+                  "start": "2025-09-01",
+                  "end": "2026-09-01",
+                  "dormant_days": 60,
+                  "metric_filters": [
+                    {
+                      "metric": "net_sales_cents",
+                      "op": "gte",
+                      "value": 300000
+                    }
+                  ],
+                  "channel": "telephone",
+                  "page": {
+                    "offset": 0,
+                    "limit": 100
+                  }
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "查看会员 U079751ebe10b50e22b1aba6b 的最近消费、关联门店与订单、卡记录和补证事项，短信渠道。",
+          "plan": [
+            [
+              {
+                "name": "get_member",
+                "args": {
+                  "member_id": "U079751ebe10b50e22b1aba6b",
+                  "channel": "sms"
+                }
+              },
+              {
+                "name": "member_relations",
+                "args": {
+                  "member_id": "U079751ebe10b50e22b1aba6b"
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "继续核对会员 U079751ebe10b50e22b1aba6b 仍缺哪些补证，说明已知、缺失和下一步。",
+          "plan": [
+            [
+              {
+                "name": "get_member",
+                "args": {
+                  "member_id": "U079751ebe10b50e22b1aba6b",
+                  "channel": "sms"
+                }
+              },
+              {
+                "name": "member_relations",
+                "args": {
+                  "member_id": "U079751ebe10b50e22b1aba6b"
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "2026年8月各门店的购买人数",
+          "plan": [
+            [
+              {
+                "name": "query_metrics",
+                "args": {
+                  "question": "2026年8月各门店的购买人数"
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": [
+            {
+              "status": "query",
+              "metrics": [
+                "buyer_count"
+              ],
+              "group_by": [
+                "store"
+              ],
+              "start": "2026-08-01",
+              "end": "2026-09-01",
+              "filters": []
+            }
+          ]
+        }
+      ]
+    },
+    "homework-store-9895-01": {
+      "account": "store-9895-01",
+      "turns": [
+        {
+          "text": "门店9895：参考日2026-09-01，近12个月净消费不少于3000元、60天没有消费的会员，短信渠道，给召回建议并说明依据。",
+          "plan": [
+            [
+              {
+                "name": "member_cohort",
+                "args": {
+                  "store_id": "9895",
+                  "reference_date": "2026-09-01",
+                  "start": "2025-09-01",
+                  "end": "2026-09-01",
+                  "dormant_days": 60,
+                  "metric_filters": [
+                    {
+                      "metric": "net_sales_cents",
+                      "op": "gte",
+                      "value": 300000
+                    }
+                  ],
+                  "channel": "sms",
+                  "page": {
+                    "offset": 0,
+                    "limit": 100
+                  }
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "保持刚才的参考日、金额、天数和门店条件，换成电话渠道。",
+          "plan": [
+            [
+              {
+                "name": "member_cohort",
+                "args": {
+                  "store_id": "9895",
+                  "reference_date": "2026-09-01",
+                  "start": "2025-09-01",
+                  "end": "2026-09-01",
+                  "dormant_days": 60,
+                  "metric_filters": [
+                    {
+                      "metric": "net_sales_cents",
+                      "op": "gte",
+                      "value": 300000
+                    }
+                  ],
+                  "channel": "telephone",
+                  "page": {
+                    "offset": 0,
+                    "limit": 100
+                  }
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "查看会员 U00cfa730c71098294dedaf23 的最近消费、关联门店与订单、卡记录和补证事项，短信渠道。",
+          "plan": [
+            [
+              {
+                "name": "get_member",
+                "args": {
+                  "member_id": "U00cfa730c71098294dedaf23",
+                  "channel": "sms"
+                }
+              },
+              {
+                "name": "member_relations",
+                "args": {
+                  "member_id": "U00cfa730c71098294dedaf23"
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "继续核对会员 U00cfa730c71098294dedaf23 仍缺哪些补证，说明已知、缺失和下一步。",
+          "plan": [
+            [
+              {
+                "name": "get_member",
+                "args": {
+                  "member_id": "U00cfa730c71098294dedaf23",
+                  "channel": "sms"
+                }
+              },
+              {
+                "name": "member_relations",
+                "args": {
+                  "member_id": "U00cfa730c71098294dedaf23"
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "2026年8月各门店的购买人数",
+          "plan": [
+            [
+              {
+                "name": "query_metrics",
+                "args": {
+                  "question": "2026年8月各门店的购买人数"
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": [
+            {
+              "status": "query",
+              "metrics": [
+                "buyer_count"
+              ],
+              "group_by": [
+                "store"
+              ],
+              "start": "2026-08-01",
+              "end": "2026-09-01",
+              "filters": []
+            }
+          ]
+        }
+      ]
+    },
+    "homework-store-1004-01": {
+      "account": "store-1004-01",
+      "turns": [
+        {
+          "text": "门店1004：参考日2026-09-01，近12个月净消费不少于3000元、60天没有消费的会员，短信渠道，给召回建议并说明依据。",
+          "plan": [
+            [
+              {
+                "name": "member_cohort",
+                "args": {
+                  "store_id": "1004",
+                  "reference_date": "2026-09-01",
+                  "start": "2025-09-01",
+                  "end": "2026-09-01",
+                  "dormant_days": 60,
+                  "metric_filters": [
+                    {
+                      "metric": "net_sales_cents",
+                      "op": "gte",
+                      "value": 300000
+                    }
+                  ],
+                  "channel": "sms",
+                  "page": {
+                    "offset": 0,
+                    "limit": 100
+                  }
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "保持刚才的参考日、金额、天数和门店条件，换成电话渠道。",
+          "plan": [
+            [
+              {
+                "name": "member_cohort",
+                "args": {
+                  "store_id": "1004",
+                  "reference_date": "2026-09-01",
+                  "start": "2025-09-01",
+                  "end": "2026-09-01",
+                  "dormant_days": 60,
+                  "metric_filters": [
+                    {
+                      "metric": "net_sales_cents",
+                      "op": "gte",
+                      "value": 300000
+                    }
+                  ],
+                  "channel": "telephone",
+                  "page": {
+                    "offset": 0,
+                    "limit": 100
+                  }
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "查看会员 U034a12a67d309d1f53362e44 的最近消费、关联门店与订单、卡记录和补证事项，短信渠道。",
+          "plan": [
+            [
+              {
+                "name": "get_member",
+                "args": {
+                  "member_id": "U034a12a67d309d1f53362e44",
+                  "channel": "sms"
+                }
+              },
+              {
+                "name": "member_relations",
+                "args": {
+                  "member_id": "U034a12a67d309d1f53362e44"
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "继续核对会员 U034a12a67d309d1f53362e44 仍缺哪些补证，说明已知、缺失和下一步。",
+          "plan": [
+            [
+              {
+                "name": "get_member",
+                "args": {
+                  "member_id": "U034a12a67d309d1f53362e44",
+                  "channel": "sms"
+                }
+              },
+              {
+                "name": "member_relations",
+                "args": {
+                  "member_id": "U034a12a67d309d1f53362e44"
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "2026年8月各门店的购买人数",
+          "plan": [
+            [
+              {
+                "name": "query_metrics",
+                "args": {
+                  "question": "2026年8月各门店的购买人数"
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": [
+            {
+              "status": "query",
+              "metrics": [
+                "buyer_count"
+              ],
+              "group_by": [
+                "store"
+              ],
+              "start": "2026-08-01",
+              "end": "2026-09-01",
+              "filters": []
+            }
+          ]
+        }
+      ]
+    },
+    "homework-exec-01": {
+      "account": "exec-01",
+      "turns": [
+        {
+          "text": "我的权限范围内：参考日2026-09-01，近12个月净消费不少于3000元、60天没有消费的会员，短信渠道，给召回建议并说明依据。",
+          "plan": [
+            [
+              {
+                "name": "member_cohort",
+                "args": {
+                  "store_id": null,
+                  "reference_date": "2026-09-01",
+                  "start": "2025-09-01",
+                  "end": "2026-09-01",
+                  "dormant_days": 60,
+                  "metric_filters": [
+                    {
+                      "metric": "net_sales_cents",
+                      "op": "gte",
+                      "value": 300000
+                    }
+                  ],
+                  "channel": "sms",
+                  "page": {
+                    "offset": 0,
+                    "limit": 100
+                  }
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "保持刚才的参考日、金额、天数和门店条件，换成电话渠道。",
+          "plan": [
+            [
+              {
+                "name": "member_cohort",
+                "args": {
+                  "store_id": null,
+                  "reference_date": "2026-09-01",
+                  "start": "2025-09-01",
+                  "end": "2026-09-01",
+                  "dormant_days": 60,
+                  "metric_filters": [
+                    {
+                      "metric": "net_sales_cents",
+                      "op": "gte",
+                      "value": 300000
+                    }
+                  ],
+                  "channel": "telephone",
+                  "page": {
+                    "offset": 0,
+                    "limit": 100
+                  }
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "查看会员 U079751ebe10b50e22b1aba6b 的最近消费、关联门店与订单、卡记录和补证事项，短信渠道。",
+          "plan": [
+            [
+              {
+                "name": "get_member",
+                "args": {
+                  "member_id": "U079751ebe10b50e22b1aba6b",
+                  "channel": "sms"
+                }
+              },
+              {
+                "name": "member_relations",
+                "args": {
+                  "member_id": "U079751ebe10b50e22b1aba6b"
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "继续核对会员 U079751ebe10b50e22b1aba6b 仍缺哪些补证，说明已知、缺失和下一步。",
+          "plan": [
+            [
+              {
+                "name": "get_member",
+                "args": {
+                  "member_id": "U079751ebe10b50e22b1aba6b",
+                  "channel": "sms"
+                }
+              },
+              {
+                "name": "member_relations",
+                "args": {
+                  "member_id": "U079751ebe10b50e22b1aba6b"
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": []
+        },
+        {
+          "text": "2026年8月各门店的购买人数",
+          "plan": [
+            [
+              {
+                "name": "query_metrics",
+                "args": {
+                  "question": "2026年8月各门店的购买人数"
+                }
+              }
+            ],
+            "final"
+          ],
+          "metric_plan": [
+            {
+              "status": "query",
+              "metrics": [
+                "buyer_count"
+              ],
+              "group_by": [
+                "store"
+              ],
+              "start": "2026-08-01",
+              "end": "2026-09-01",
+              "filters": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "coverage_change_20261211": "每个账号的详情轮(get_member+member_relations)追加 retrieve_knowledge 调用,补知识检索覆盖;保留 7 账号 35 轮不变;35 轮 incomplete 不写成正常答复完成。",
+  "supplement_20261213": {
+    "parent_version": "homework-7accounts-20261209",
+    "parent_scenario_sha256": "4dc98be5afeebdf5fc9f6cac3beb67a96ef128e5395628b73443a168d42acc62",
+    "scope": "仅改第3轮录制计划。按指定会员任务的两个工具在原批次取证，知识检索按独立权限矩阵核查。"
+  }
+}

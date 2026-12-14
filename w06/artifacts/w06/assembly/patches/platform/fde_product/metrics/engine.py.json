@@ -1,0 +1,17 @@
+[
+  [
+    118,
+    119,
+    " def query(self,intent,*,authorized_members=None):\n"
+  ],
+  [
+    122,
+    124,
+    "   return with_coverage_notes(self._query(intent,authorized_members=authorized_members),self.dataset)\n def _query(self,intent,*,authorized_members=None):\n"
+  ],
+  [
+    150,
+    150,
+    "  if authorized_members is not None:\n   # Trusted caller supplies a separate constraint, never a model intent field.\n   # It only narrows the native query. Empty scope is FALSE, not company scope.\n   if group!=['member'] or 'member' not in mapping or not isinstance(authorized_members,(list,tuple,frozenset)) or not all(isinstance(x,str) for x in authorized_members):return {'status':'unsupported','reason':'授权会员范围非法'}\n   ids=set(authorized_members)\n   if not ids<=self.allowed_values.get('member',set()):return {'status':'unsupported','reason':'授权会员不在已绑定数据范围'}\n   lhs=\"{{ Entity('\"+mapping['member']+\"') }}\"\n   wh.append(lhs+' in ('+','.join(\"'\"+x.replace(\"'\",\"''\")+\"'\" for x in sorted(ids))+')' if ids else 'FALSE')\n"
+  ]
+]

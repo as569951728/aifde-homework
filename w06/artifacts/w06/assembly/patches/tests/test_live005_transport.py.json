@@ -1,0 +1,7 @@
+[
+  [
+    0,
+    0,
+    "\"\"\"Task replanning must not turn a runtime/transport stop into another request.\"\"\"\nfrom copy import deepcopy\nimport pytest\nfrom fde_product.w06.member_task import MemberTaskGuard\nfrom test_live005 import task\n\n@pytest.mark.parametrize('code', ['W06_TRANSPORT_OR_EVIDENCE_FAILED', 'W06_BUDGET_EXCEEDED', 'CALL_LIMIT'])\ndef test_runtime_stop_is_preserved_without_task_recovery(code):\n    expected={'result':{'status':'incomplete','summary':code},'steps':2}\n    class Base:\n        def model_node(self,state):return deepcopy(expected)\n    class Guard(MemberTaskGuard,Base):\n        current_member_task=task()\n        task_recoveries=0\n        task_rejections=[]\n    agent=Guard()\n    out=agent.model_node({'messages':[],'observations':[],'steps':1})\n    assert out==expected\n    assert agent.task_recoveries==0\n"
+  ]
+]

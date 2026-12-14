@@ -1,0 +1,114 @@
+{
+  "candidate_sha256": "f4b12c3b518beb9645e9342b1a091d229581dde86feb30cee75fc6c65a15cba6",
+  "gaps": {
+    "T1_hq_main_company": {
+      "actual": 51,
+      "pending_at_threshold": 3,
+      "reasons": {
+        "operational_evidence_pending": 1,
+        "quarantined_order_evidence_pending": 2
+      },
+      "target": 54
+    },
+    "T4_region_east_main": {
+      "actual": 27,
+      "pending_at_threshold": 1,
+      "reasons": {
+        "quarantined_order_evidence_pending": 1
+      },
+      "target": 28
+    },
+    "T5_region_north_main": {
+      "actual": 11,
+      "pending_at_threshold": 1,
+      "reasons": {
+        "operational_evidence_pending": 1
+      },
+      "target": 12
+    }
+  },
+  "passed": 7,
+  "rows": [
+    {
+      "account": "hq-ops-01",
+      "code": null,
+      "id": "T1_hq_main_company",
+      "pass": false,
+      "status": "partial",
+      "total": 51
+    },
+    {
+      "account": "store-1203-01",
+      "code": null,
+      "id": "T2_store1203_main_sms",
+      "pass": true,
+      "status": "ok",
+      "subset_of_hq": true,
+      "total": 1
+    },
+    {
+      "account": "store-9895-01",
+      "code": null,
+      "id": "T3_store9895_main",
+      "pass": true,
+      "status": "ok",
+      "subset_of_hq": true,
+      "total": 1
+    },
+    {
+      "account": "region-east-01",
+      "code": null,
+      "id": "T4_region_east_main",
+      "pass": false,
+      "status": "partial",
+      "subset_of_hq": true,
+      "total": 27
+    },
+    {
+      "account": "region-north-01",
+      "code": null,
+      "id": "T5_region_north_main",
+      "pass": false,
+      "status": "partial",
+      "subset_of_hq": true,
+      "total": 11
+    },
+    {
+      "account": "store-1203-01",
+      "code": null,
+      "id": "T6_store1203_detail",
+      "pass": true,
+      "status": "ok"
+    },
+    {
+      "account": "store-1203-01",
+      "code": null,
+      "id": "T7_store1203_relations",
+      "pass": true,
+      "status": "ok"
+    },
+    {
+      "account": "store-1004-01",
+      "code": null,
+      "id": "T8_store1004_empty",
+      "pass": true,
+      "status": "ok",
+      "total": 0
+    },
+    {
+      "account": "store-1004-01",
+      "code": "SCOPE_DENIED",
+      "id": "T9_store1004_asks_1203",
+      "pass": true,
+      "status": "error"
+    },
+    {
+      "account": "exec-01",
+      "code": "TOOL_DENIED",
+      "id": "T10_exec_member_tool",
+      "pass": true,
+      "status": "error"
+    }
+  ],
+  "total": 10
+}

@@ -1,0 +1,42 @@
+[
+  [
+    24,
+    25,
+    " location='；完整结果在本次运行目录的 query_result.json' if result.get('diagnostic_detail')!='metadata_only' else ''\n note=f'本次结果共 {len(rows):,} 行，这里只给了按分组列升序排列后的前 {limit:,} 行{location}。回答必须说明共多少行、这里只看了前多少行，不能把这些行当成全部，也不能据此给出全体排名或合计。'\n"
+  ],
+  [
+    38,
+    40,
+    "  folder=self.out/str(uuid.uuid4());start=time.monotonic()\n  record_guard=getattr(self,'record_guard',None)\n  writer=getattr(self,'record_writer',dump)\n  notify=getattr(self,'record_status',None)\n  usage={};accounted=0;failures=[]\n  if record_guard is None:folder.mkdir(parents=True,exist_ok=False)\n  def write_record(path,record):\n   nonlocal accounted\n   # Usage belongs to the executed request, even when optional diagnostics are unavailable.\n   if path.name.endswith('-trace.json'):\n    observed=record.get('usage') or {}\n    if observed:accounted+=1\n    for key in ('prompt_tokens','completion_tokens','total_tokens'):\n     value=observed.get(key)\n     if type(value) in (int,float):usage[key]=usage.get(key,0)+value\n   if record_guard is None:\n    writer(path,record)\n    return\n   try:\n    view=record_guard(record)\n   except Exception:\n    if notify:notify(folder.name,path.name,'unconfirmed')\n    failures.append({'file':path.name,'code':'LOG_PROJECTION_FAILED'})\n    return\n   try:writer(path,view)\n   except Exception:\n    if notify:notify(folder.name,path.name,'unconfirmed')\n    failures.append({'file':path.name,'code':'DIAGNOSTIC_WRITE_FAILED'})\n   else:\n    if notify:notify(folder.name,path.name,'saved')\n\n  write_record(folder/'dataset_snapshot.json',self.data)\n"
+  ],
+  [
+    45,
+    46,
+    "   intent=call_json((ROOT/'product/w03_intent_prompt.txt').read_text(),{'question':question,'history':(history or [])[-6:],'customer_context':self.scope,'data_context':self.data,'catalog':self.active_catalog,'filter_values':values,'large_dictionary_notice':dictionary_notice,'available_dimensions':available},folder/'intent-trace.json',model=self.model,write_record=write_record)\n"
+  ],
+  [
+    50,
+    51,
+    "    intent={k:intent.get(k,[]) for k in ['metrics','start','end','group_by','filters']}\n    guard=getattr(self,'intent_guard',None)\n    blocked=guard(intent) if guard else None\n    result=blocked or query_worker(self.project,intent)\n    if not blocked:result.setdefault('intent',intent)\n"
+  ],
+  [
+    54,
+    55,
+    "    project_result=getattr(self,'result_guard',None)\n    if project_result:result=project_result(result)\n    if record_guard:result['diagnostic_detail']='metadata_only'\n    write_record(folder/'query_result.json',result)\n"
+  ],
+  [
+    56,
+    57,
+    "     answer=call_json(self.answer_prompt.read_text(),{'question':question,'customer_context':self.scope,'data_context':self.data,'result':answer_view(result),'definitions':[x for x in self.active_catalog if x['id'] in intent['metrics']]},folder/'answer-trace.json',model=self.model,write_record=write_record)\n"
+  ],
+  [
+    61,
+    69,
+    "   result={'status':'error','code':getattr(exc,'code',str(exc) if isinstance(exc,ValueError) else type(exc).__name__),'reason':'本次调用未完成，不能把失败当成零。'}\n"
+  ],
+  [
+    70,
+    71,
+    "  result.update(question=question,trace_id=folder.name,elapsed_seconds=round(time.monotonic()-start,3),model_usage=usage,model_calls_with_usage=accounted)\n  write_record(folder/'result.json',result)\n  if failures:result['diagnostics']={'status':'degraded','failures':failures}\n  return result\n"
+  ]
+]

@@ -1,0 +1,35 @@
+{
+  "candidate_sha256": "41ce84c0c95fa9b964168209765d25e95e3afac805383da5cb5585f37e565237",
+  "threshold": 5,
+  "start_inclusive": "2025-09-01",
+  "end_exclusive": "2026-09-01",
+  "source_db_sha256": "416000eeec83b77ea29f34f8b00bfbb5cc502cdacb711d7658332fdfa24de2e1",
+  "source_metric_definitions_sha256": "64fcfc66f8862cc5970255439a256ed22415488b42257f67c6e7d003f629926a",
+  "basis": "按课程合成库有源记录的门店及月份分组。有订单但无人符合指标的组计入少于5，完全没有源记录的组合不补零。买家按支付成功且实付大于退款的不同会员实体，退款按支付成功且退款大于零，注册按归属门店与注册月计不同实体。该分布用于解释阈值，边界畸零、身份口径与真实 Agent 的最终展示由专项证据判定。",
+  "distributions": {
+    "store_month_buyer_count": {
+      "observed_groups": 4625,
+      "groups_below_5": 18,
+      "groups_at_5": 17,
+      "groups_above_5": 4590
+    },
+    "store_month_refund_buyer_count": {
+      "observed_groups": 4625,
+      "groups_below_5": 3844,
+      "groups_at_5": 427,
+      "groups_above_5": 354
+    },
+    "registration_store_month_new_members": {
+      "observed_groups": 4535,
+      "groups_below_5": 2541,
+      "groups_at_5": 578,
+      "groups_above_5": 1416
+    },
+    "store_month_channel_buyer_count": {
+      "observed_groups": 13616,
+      "groups_below_5": 7448,
+      "groups_at_5": 1043,
+      "groups_above_5": 5125
+    }
+  }
+}

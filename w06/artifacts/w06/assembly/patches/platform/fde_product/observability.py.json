@@ -1,0 +1,22 @@
+[
+  [
+    8,
+    9,
+    "    def __init__(self,path,on_export=None):\n        self.path=Path(path)\n        self.path.parent.mkdir(parents=True,exist_ok=True)\n        self.lock=threading.Lock()\n        self.on_export=on_export\n\n"
+  ],
+  [
+    10,
+    14,
+    "        try:\n            with self.lock,self.path.open('a') as f:\n                for s in spans:\n                    value={'trace_id':format(s.context.trace_id,'032x'),'span_id':format(s.context.span_id,'016x'),'parent_span_id':format(s.parent.span_id,'016x') if s.parent else None,'name':s.name,'start_time':s.start_time,'end_time':s.end_time,'attributes':dict(s.attributes),'status':s.status.status_code.name}\n                    f.write(json.dumps(value,ensure_ascii=False)+'\\n')\n        except Exception:\n            if self.on_export is None:raise\n            self.on_export(spans,False)\n            return SpanExportResult.FAILURE\n        if self.on_export:self.on_export(spans,True)\n"
+  ],
+  [
+    17,
+    18,
+    "def setup(path,endpoint=None,headers=None,*,on_export=None):\n"
+  ],
+  [
+    19,
+    20,
+    "    provider.add_span_processor(SimpleSpanProcessor(FileExporter(path,on_export)))\n"
+  ]
+]

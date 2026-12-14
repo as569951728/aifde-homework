@@ -1,0 +1,87 @@
+{
+  "question": "现在切换任务，查看已核实会员U000d237dd3079fe7544bfefa的资料和关联记录，参考日2026-09-01，电话渠道，沉睡门槛60天。说明来源账户、姓名和等级的来源冲突或真实缺失、注册门店、实际订单和原卡来源、最近有效购买；沿用只读分析，不使用上一轮全公司指标代替个体消费。无需营销建议。",
+  "wrong_args": {
+    "reference_date": "2026-09-01",
+    "start": "2025-09-01",
+    "end": "2026-09-01",
+    "dormant_days": 60,
+    "channel": "telephone",
+    "page": {
+      "limit": 100,
+      "offset": 0
+    }
+  },
+  "original_answer_sha256": "ce78adde419426e6c32e42c1e45cf67de9c05dfec86e4db907ca664485f8b07f",
+  "original_batch": "f6749bddaba640ff9c016bc1fb753701",
+  "original_source_sha256": "e8a11e313bbf2a75ee1d1d19093386f384d20ffb7b6378625365972c509f6d64",
+  "original_observed_result": {
+    "blocked_member_ids": [],
+    "evidence_ids": [
+      "0ae611aed98d48f342a40b5f0a74d7d7face9a3bd5693d966e6c60a4153e8ec2"
+    ],
+    "member_ids": [],
+    "non_recommendations": [],
+    "recommendations": [],
+    "registration_unknown_members": [],
+    "status": "incomplete",
+    "summary": "本轮最新圈选未成功（MEMBER_TOOL_CONTRACT_FAILED），未取得可用名单。此前圈选及其会员详情、建议依据不作为此次圈选结果。本次不提供候选、条件待核、不推荐或注册门店未知对象清单；空数组不表示满足条件的人数为零。需先核对最新请求及其权限或结果完整性；未授权联系、分派或修改记录。",
+    "task_scope": {
+      "recommendations_requested": false,
+      "statement": "查看已核实会员 U000d237dd3079fe7544bfefa 的资料来源、姓名与等级冲突或缺失、注册门店、实际订单与原卡来源、最近有效购买（参考日 2026-09-01、电话渠道、沉睡门槛 60 天），仅做只读分析，不需要营销建议。"
+    },
+    "unknown_member_ids": [],
+    "unresolved_source_ids": [],
+    "validation_code": "GROUNDED",
+    "validation_passed": true,
+    "validation_scope": {
+      "checked": [
+        "current_turn_citations",
+        "result_status_and_sets",
+        "recommendation_policy_and_knowledge",
+        "structured_critical_facts",
+        "candidate_disposition_coverage"
+      ],
+      "not_checked": [
+        "free_text_fact_correspondence",
+        "independent_business_acceptance",
+        "task_scope_matches_user_request"
+      ],
+      "source_review_required": true
+    }
+  },
+  "proven_contract_error": "METRIC_FILTER_REQUIRED",
+  "observations": [
+    {
+      "name": "member_cohort",
+      "args": {
+        "reference_date": "2026-09-01",
+        "start": "2025-09-01",
+        "end": "2026-09-01",
+        "dormant_days": 60,
+        "channel": "telephone",
+        "page": {
+          "limit": 100,
+          "offset": 0
+        }
+      },
+      "result": {
+        "status": "error",
+        "code": "MEMBER_TOOL_CONTRACT_FAILED",
+        "versions": {
+          "binding_version": "w05-member-binding-1",
+          "module_sha256": "29c591f069b1bc5f4ebf8d9932208cb9e3c5d5cb499569dd2991ed59950e45a4",
+          "data_version": "qinghe-w05-v2.0-candidate.2",
+          "data_snapshot_sha256": "2a7088584e3c8d1df374a9cb5278421db97213a7ddad235b12577cb969e5fa59",
+          "grain_version": "w05-verified-person-and-unresolved-source-1",
+          "mapping_version": "qinghe-w05-rules-20261130.1",
+          "module_dependencies_sha256": "109d1424f1daf081b760079f75da3f4c6286a8390714a5b67181edb37fe9e8e5",
+          "security_policy": "qinghe-r4@1",
+          "security_policy_sha256": "a1d677da98480c8544570512d75c1295153e38e431ad184c904e635ad4d16f8f",
+          "account_id": "hq-ops-01"
+        },
+        "evidence_id": "0ae611aed98d48f342a40b5f0a74d7d7face9a3bd5693d966e6c60a4153e8ec2"
+      },
+      "call_id": "historical-reference-only"
+    }
+  ]
+}

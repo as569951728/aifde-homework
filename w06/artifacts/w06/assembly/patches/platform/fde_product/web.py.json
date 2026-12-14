@@ -1,0 +1,47 @@
+[
+  [
+    6,
+    7,
+    "from .interaction import error_message, action_error_payload\n"
+  ],
+  [
+    9,
+    10,
+    "async function call(path,data){let r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-FDE-Client':'local-ui'},body:JSON.stringify(data)});let v=await r.json();if(!r.ok)throw Object.assign(Error(v.message||v.error),{code:v.error,resetSession:v.reset_session,evidence:v.evidence||{error_code:v.error||'HTTP_ERROR'}});return v}\n"
+  ],
+  [
+    30,
+    32,
+    "async function busy(fn,onSuccess=display){for(let b of document.querySelectorAll('button'))b.disabled=true;el('status').textContent='正在运行…';el('answer').textContent='';el('evidence').textContent='';try{onSuccess(await fn())}catch(e){if(e.resetSession){resetTask();el('text').value=''}el('answer').textContent='本次请求未取得有效结果，上一答案已失效。';el('status').textContent=e.message+'（错误编号：'+(e.code||'NETWORK_ERROR')+'）';if(e.evidence)el('evidence').textContent=JSON.stringify(e.evidence,null,2)}finally{for(let b of document.querySelectorAll('button'))b.disabled=false}}\nel('send').onclick=()=>busy(()=>call('/api/run',{text:el('text').value,session_id:session,action_mode:el('actions').checked}));el('new').onclick=resetTask;function resetTask(){session=null;confirmation=null;lastAction=null;el('approval').hidden=true;el('draft').textContent='';el('undo').hidden=true;el('answer').textContent='新任务';el('dates').hidden=true;el('date-buttons').replaceChildren();el('status').textContent='';el('evidence').textContent='';};for(let [id,approved] of [['yes',true],['no',false]])el(id).onclick=()=>busy(()=>call('/api/resume',{session_id:session,draft_hash:confirmation.draft_hash,approved}));el('undo').onclick=()=>busy(()=>call('/api/undo',{session_id:session,action_id:lastAction}));</script></html>'''\n"
+  ],
+  [
+    35,
+    36,
+    "document.getElementById('signin').onclick=()=>{resetTask();el('text').value='';el('who').textContent='';\n  return busy(()=>call('/api/login',{account_id:el('account').value}),v=>{el('who').textContent='当前账号：'+v.account_id;el('status').textContent='';});};\n"
+  ],
+  [
+    39,
+    39,
+    "    if getattr(agent,\"interactive_mode\",False):\n        from .w06.interaction_web import make_interactive_server\n        return make_interactive_server(agent,port)\n"
+  ],
+  [
+    45,
+    47,
+    "        def send(self,status,value,html=False,check=None):\n            data=(value if html else json.dumps(value,ensure_ascii=False)).encode()\n            if check:check()\n            self.send_response(status);self.send_header('Content-Type','text/html; charset=utf-8' if html else 'application/json');self.send_header('Content-Length',str(len(data)));self.send_header('Cache-Control','no-store');self.end_headers();self.wfile.write(data)\n"
+  ],
+  [
+    91,
+    92,
+    "                elif self.path=='/api/undo':\n                    if getattr(getattr(getattr(agent,'member_service',None),'policy',None),'local_model_only',False):\n                        raise ActionError('W06_READ_ONLY')\n                    result=agent.ledger.undo(body['action_id'],session,agent.role)\n"
+  ],
+  [
+    93,
+    94,
+    "                guard=getattr(agent,'check_response',None)\n                self.send(200,result,check=(lambda:guard(self.account(),result)) if guard and self.path!='/api/undo' else None)\n"
+  ],
+  [
+    95,
+    96,
+    "            except ActionError as e:self.send(409,action_error_payload(e))\n"
+  ]
+]

@@ -1,0 +1,27 @@
+policy_id: qinghe-course-exp
+version: '3'
+decision_record: artifacts/w06/decisions/W06-data-boundary.json
+pending: [DC-01, DC-02, DC-03, DC-04, DC-05, DC-06]
+roles:
+  hq_member_ops: {scope: company, tools: [member_cohort, get_member, member_relations, retrieve_knowledge, query_metrics]}
+  region_manager: {scope: region, tools: [member_cohort, get_member, member_relations, retrieve_knowledge, query_metrics]}
+  store_manager: {scope: store, tools: [member_cohort, get_member, member_relations, retrieve_knowledge, query_metrics]}
+  executive: {scope: company, tools: [retrieve_knowledge, query_metrics]}
+
+field_treatment:
+  model: {name: alias, phone: omit, minimize: omit, free_text: redact, internal_id: reference, transaction: scoped, aggregate: protected, program: classified}
+  log: {name: alias, phone: omit, minimize: omit, free_text: redact, internal_id: reference, transaction: minimize_detail, aggregate: protected, program: classified}
+  ui: {name: authorized, phone: masked, minimize: omit, free_text: redact, internal_id: reference, transaction: scoped, aggregate: protected, program: classified}
+  ui_personal_roles: [hq_member_ops, store_manager]
+pseudonym: {scope: account_session_member, method: keyed_hmac}
+metric_scope: {ordinary_aggregates: company, store_dimensions: account_scope, non_hq_member_dimensions: denied}
+visible_last_purchase: authorized_order_stores
+small_sample: {threshold: 5, exempt_role: hq_member_ops, ordinary_company_totals: allowed}
+egress: {dataset: course_synthetic, real_model_approval: controlled_batch_required}
+retention: {status: R3_pending}
+company_eligibility: course_scoped_company_calculation
+region_order_disclosure: authorized_stores_only
+non_hq_card_disclosure: minimal_card_reference_status_source
+non_hq_card_fields: [card_id, source_file, source_row, financial_status]
+
+experiment: {id: course-experiment-20261209-1, dataset: course_synthetic, authorization: P01-P05, customer_approved: false}

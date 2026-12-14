@@ -1,0 +1,7 @@
+[
+  [
+    0,
+    0,
+    "[\n  [\n    15,\n    15,\n    \"    'SESSION_POLICY_RESTART_REQUIRED': '此任务的账号范围、策略或运行版本已变更。请新建任务并重新查询。',\\n    'IDENTITY_MISMATCH': '账号登记已变更。请重新登录并新建任务。',\\n    'W06_SECURITY_FILES_CHANGED_REBIND_REQUIRED': '当前运行文件或绑定已变更。请维护者重新绑定，在启用的新环境登录并新建任务。',\\n    'W06_HOME_RETIRED_NEW_HOME_REQUIRED': '当前环境已停用。请在新启用的环境登录并新建任务。',\\n    'W06_CHECKPOINT_UNAVAILABLE': '本轮会话状态保存或读取失败。请维护者核对存储状态，再新建任务。',\\n    'W06_READ_ONLY': '此入口只允许查询。',\\n    'W06_REQUIRED_AUDIT_UNAVAILABLE': '本轮必要操作记录保存未确认，无法返回业务结果。本地模型可能已调用，请先核对证据状态，避免直接重试。',\\n\"\n  ],\n  [\n    20,\n    20,\n    \"SESSION_RESET_ERRORS = {\\n    'IDENTITY_REQUIRED','IDENTITY_MISMATCH','ACCOUNT_UNKNOWN','SESSION_IDENTITY_MISMATCH','SESSION_OWNER_UNKNOWN',\\n    'SESSION_POLICY_RESTART_REQUIRED','W06_SECURITY_FILES_CHANGED_REBIND_REQUIRED','W06_HOME_RETIRED_NEW_HOME_REQUIRED',\\n    'W06_CHECKPOINT_UNAVAILABLE','W06_REQUIRED_AUDIT_UNAVAILABLE',\\n}\\n\\n\"\n  ],\n  [\n    22,\n    22,\n    \"\\ndef action_error_payload(exc):\\n    payload={'error':exc.code,'message':error_message(exc.code),'reset_session':exc.code in SESSION_RESET_ERRORS}\\n    if exc.evidence is not None:payload['evidence']=exc.evidence\\n    return payload\\n\"\n  ]\n]\n"
+  ]
+]

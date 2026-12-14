@@ -1,0 +1,7 @@
+[
+  [
+    0,
+    0,
+    "\"\"\"Task-book exact wording is an affirmative detail and relationship request.\"\"\"\nimport pytest\nfrom fde_product.w06.member_task import explicit_member_task\n\nMEMBER='U079751ebe10b50e22b1aba6b'\n\n@pytest.mark.parametrize('suffix,parameters',[('',{}),('，短信渠道',{'channel':'sms'}),('，电话渠道',{'channel':'telephone'})])\ndef test_teacher_exact_detail_sentence_requires_both_tools(suffix,parameters):\n    task=explicit_member_task('查看会员 '+MEMBER+' 的最近消费、关联门店与订单、卡记录和补证事项'+suffix+'。')\n    assert task=={'member_ids':[MEMBER],'tools':['get_member','member_relations'],'parameters':parameters,'exclusive':True}\n\n@pytest.mark.parametrize('text',[\n    '不要查看会员 '+MEMBER+' 的最近消费、关联门店与订单、卡记录和补证事项。',\n    '请不要查询会员 '+MEMBER+' 的最近消费和卡记录。',\n    '查看上一轮会员最近消费和卡记录。'])\ndef test_negative_or_unspecified_member_is_not_inferred(text):\n    assert explicit_member_task(text) is None\n\ndef test_prohibited_relation_clause_does_not_add_a_tool():\n    task=explicit_member_task('查看会员 '+MEMBER+' 的最近消费，请不要查看会员 '+MEMBER+' 的卡记录。')\n    assert task['tools']==['get_member']\n\ndef test_card_only_request_does_not_grant_detail_or_expand_identity():\n    task=explicit_member_task('查看会员 '+MEMBER+' 的卡记录。')\n    assert task['tools']==['member_relations'] and task['member_ids']==[MEMBER]\n"
+  ]
+]

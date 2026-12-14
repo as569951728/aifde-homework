@@ -1,5 +1,14 @@
 # FDE 课程作业：青禾优选
 
+
+<!-- W06-CODE-20261214-START -->
+## W06 v1.3 数据安全边界
+
+[源码及启动说明](w06/README.md) · [交付 ZIP](https://github.com/as569951728/aifde-homework/releases/download/w06-submission-v1.3-20261214/W06-review-v1.3-7107c1fc.zip) · [GitHub Release](https://github.com/as569951728/aifde-homework/releases/tag/w06-submission-v1.3-20261214)
+
+当前候选 `7107c1fc` 包含角色与门店权限、字段安全和模型出口的实现。课程分数与待验事项见作业报告。
+<!-- W06-CODE-20261214-END -->
+
 <!-- W05-CODE-20261202-START -->
 ## W05 V4.1 交付工具源码（2026-12-02）
 

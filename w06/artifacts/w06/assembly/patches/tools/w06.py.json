@@ -1,0 +1,27 @@
+[
+  [
+    26,
+    27,
+    "    accounts = customer / 'accounts.json'\n"
+  ],
+  [
+    29,
+    29,
+    "    for source in ('models.py','agent.py','actions.py','observability.py','web.py','interaction.py','w05/registry.py','w05/runtime.py','w05/integration.py','metrics/agent.py','metrics/common.py','metrics/integration.py'):\n        module = ROOT/'platform/fde_product'/source\n        files[rel(module)] = sha(module)\n    for prompt in (ROOT/'product/w03_intent_prompt.txt', ROOT/'product/w03_answer_prompt.txt', ROOT/'customer/w07/prompt.md'):\n        if prompt.is_file(): files[rel(prompt)] = sha(prompt)\n    for name in ('w06_controlled.py','w06_delivery.py'):\n        source=ROOT/'tools'/name\n        if not source.is_file():raise ValueError('W06_ENTRY_SOURCE_REQUIRED')\n        files[rel(source)]=sha(source)\n    for source in (ROOT/'source-manifest.json', ROOT/'requests/live-seven-questions.json'):\n        if not source.is_file():raise ValueError('W06_SEALED_SOURCE_REQUIRED')\n        files[rel(source)]=sha(source)\n    entry=ROOT/'tools/product.py'\n    files[rel(entry)]=sha(entry)\n"
+  ],
+  [
+    33,
+    33,
+    "    if (customer / 'presentation.py').is_file():\n        binding['presentation_module'] = rel(customer / 'presentation.py')\n        binding['presentation_required'] = True\n"
+  ],
+  [
+    50,
+    51,
+    "    p = argparse.ArgumentParser(); p.add_argument('command', choices=['bind', 'retire-home', 'accounts', 'matrix', 'record', 'scan', 'tasks', 'report'])\n"
+  ],
+  [
+    56,
+    56,
+    "    elif a.command == 'retire-home':\n        from fde_product.w06.runtime import retire_home\n        result = retire_home(Path(a.home))\n"
+  ]
+]

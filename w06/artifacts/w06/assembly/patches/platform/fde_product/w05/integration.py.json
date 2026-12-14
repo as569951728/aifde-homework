@@ -1,0 +1,72 @@
+[
+  [
+    23,
+    24,
+    "def final_contract(observations, *, presentation=None):\n"
+  ],
+  [
+    29,
+    30,
+    "    summary=(presentation.fact_summary if presentation is not None else fact_summary)(observations)\n"
+  ],
+  [
+    36,
+    37,
+    "            suggestion=(presentation.suggestion_text if presentation is not None else suggestion_text)(mid,observations)\n"
+  ],
+  [
+    108,
+    109,
+    "def validate_final(result,observations, *, presentation=None):\n"
+  ],
+  [
+    154,
+    155,
+    "    summary=(presentation.fact_summary if presentation is not None else fact_summary)(observations)\n"
+  ],
+  [
+    157,
+    158,
+    "        suggestion=(presentation.suggestion_text if presentation is not None else suggestion_text)(recommendation.get('member_id'),observations)\n"
+  ],
+  [
+    165,
+    165,
+    "    presentation=None\n\n    def build_final_contract(self, observations):\n        return final_contract(observations, presentation=self.presentation)\n\n    def validate_final_answer(self, result, observations):\n        return validate_final(result, observations, presentation=self.presentation)\n\n    def presentation_failure(self, state):\n        return {'result': {'status': 'incomplete', 'summary': '当前已授权结果的呈现形态尚未支持，不能生成完整结论。',\n                'validation_passed': False, 'validation_code': 'PRESENTATION_VIEW_UNSUPPORTED'},\n                'steps': state.get('steps', 0) + 1}\n\n"
+  ],
+  [
+    191,
+    191,
+    "            try: final_schema=self.build_final_contract(obs)\n            except (KeyError, TypeError, ValueError): return self.presentation_failure(state)\n"
+  ],
+  [
+    196,
+    197,
+    "                    validate(result,final_schema);passed,code=self.validate_final_answer(result,obs)\n"
+  ],
+  [
+    199,
+    200,
+    "            if not passed:answer.update(status='incomplete',summary=failed_summary(final_schema,code),model_claim=result)\n"
+  ],
+  [
+    231,
+    232,
+    "        try: final_schema=self.build_final_contract(state['observations']) if self.formal_result_contract else None\n        except (KeyError, TypeError, ValueError): return self.presentation_failure(state)\n        if self.formal_result_contract and inventory:schemas=schemas+[{'type':'function','function':{'name':'submit_member_analysis','description':'提交当前轮的只读分析结果；严格按 schema 填写已验证工具的当前集合与证据，不能引用历史轮次；不执行联系。','parameters':final_schema}}]\n"
+  ],
+  [
+    236,
+    237,
+    "            try:result=parse_final(message.get('content'));passed,code=self.validate_final_answer(result,state['observations'])\n"
+  ],
+  [
+    240,
+    241,
+    "                try:validate(result,final_schema)\n"
+  ],
+  [
+    243,
+    244,
+    "            if not passed:update['result'].update(status='incomplete',summary=failed_summary(final_schema,code),model_claim=result)\n"
+  ]
+]

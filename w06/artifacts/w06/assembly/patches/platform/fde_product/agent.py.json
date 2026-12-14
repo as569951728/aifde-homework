@@ -1,0 +1,42 @@
+[
+  [
+    35,
+    37,
+    "        self.provider,self.tracer=setup(self.home/'trace.jsonl',otlp_endpoint,otlp_headers,on_export=getattr(self,'note_local_export',None))\n        self.connection=sqlite3.connect(self.home/'checkpoints.sqlite',check_same_thread=False);self.saver=self.make_saver(self.connection);self.lock=threading.RLock()\n"
+  ],
+  [
+    38,
+    39,
+    "        for name,fn in [('model',self.model_node),('tools',self.graph_tools),('approval',self.approval_node),('execute',self.execute_node)]:graph.add_node(name,fn)\n"
+  ],
+  [
+    43,
+    43,
+    "    def make_saver(self,connection):\n        return SqliteSaver(connection)\n\n"
+  ],
+  [
+    129,
+    129,
+    "    def graph_tools(self,state):\n        return self.tool_node(state)\n\n"
+  ],
+  [
+    183,
+    183,
+    "            if hasattr(self,'begin_run_trace'):self.begin_run_trace(format(span.get_span_context().trace_id,'032x'))\n"
+  ],
+  [
+    184,
+    185,
+    "            current=self.read_history(config)\n"
+  ],
+  [
+    216,
+    217,
+    "            self.save_run_record(session,safe)\n"
+  ],
+  [
+    219,
+    219,
+    "    def read_history(self,config):\n        return self.graph.get_state(config)\n\n    def save_run_record(self,session,safe):\n        path=self.home/'runs'/(session+'-'+uuid.uuid4().hex[:8]+'.json')\n        view=self.log_record(safe)\n        path.parent.mkdir(exist_ok=True)\n        path.write_text(json.dumps(view,ensure_ascii=False,indent=2))\n        return path\n\n"
+  ]
+]

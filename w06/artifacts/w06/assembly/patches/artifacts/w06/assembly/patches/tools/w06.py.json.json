@@ -1,0 +1,7 @@
+[
+  [
+    0,
+    0,
+    "[\n  [\n    26,\n    27,\n    \"    accounts = customer / 'accounts.json'\\n\"\n  ],\n  [\n    29,\n    29,\n    \"    for source in ('agent.py','actions.py','observability.py','web.py','interaction.py','w05/registry.py','w05/runtime.py','w05/integration.py','metrics/agent.py','metrics/common.py','metrics/integration.py'):\\n        module = ROOT/'platform/fde_product'/source\\n        files[rel(module)] = sha(module)\\n    for prompt in (ROOT/'product/w03_intent_prompt.txt', ROOT/'product/w03_answer_prompt.txt', ROOT/'customer/w07/prompt.md'):\\n        if prompt.is_file(): files[rel(prompt)] = sha(prompt)\\n    entry=ROOT/'tools/product.py'\\n    files[rel(entry)]=sha(entry)\\n\"\n  ],\n  [\n    33,\n    33,\n    \"    if (customer / 'presentation.py').is_file():\\n        binding['presentation_module'] = rel(customer / 'presentation.py')\\n        binding['presentation_required'] = True\\n\"\n  ],\n  [\n    50,\n    51,\n    \"    p = argparse.ArgumentParser(); p.add_argument('command', choices=['bind', 'retire-home', 'accounts', 'matrix', 'record', 'scan', 'tasks', 'report'])\\n\"\n  ],\n  [\n    56,\n    56,\n    \"    elif a.command == 'retire-home':\\n        from fde_product.w06.runtime import retire_home\\n        result = retire_home(Path(a.home))\\n\"\n  ]\n]\n"
+  ]
+]

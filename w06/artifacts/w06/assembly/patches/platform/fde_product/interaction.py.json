@@ -1,0 +1,17 @@
+[
+  [
+    15,
+    15,
+    "    'SESSION_POLICY_RESTART_REQUIRED': '此任务的账号范围、策略或运行版本已变更。请新建任务并重新查询。',\n    'IDENTITY_MISMATCH': '账号登记已变更。请重新登录并新建任务。',\n    'W06_SECURITY_FILES_CHANGED_REBIND_REQUIRED': '当前运行文件或绑定已变更。请维护者重新绑定，在启用的新环境登录并新建任务。',\n    'W06_HOME_RETIRED_NEW_HOME_REQUIRED': '当前环境已停用。请在新启用的环境登录并新建任务。',\n    'W06_CHECKPOINT_UNAVAILABLE': '本轮会话状态保存或读取失败。请维护者核对存储状态，再新建任务。',\n    'W06_READ_ONLY': '此入口只允许查询。',\n    'W06_REQUIRED_AUDIT_UNAVAILABLE': '本轮必要操作记录保存未确认，无法返回业务结果。本地模型可能已调用，请先核对证据状态，避免直接重试。',\n"
+  ],
+  [
+    20,
+    20,
+    "SESSION_RESET_ERRORS = {\n    'IDENTITY_REQUIRED','IDENTITY_MISMATCH','ACCOUNT_UNKNOWN','SESSION_IDENTITY_MISMATCH','SESSION_OWNER_UNKNOWN',\n    'SESSION_POLICY_RESTART_REQUIRED','W06_SECURITY_FILES_CHANGED_REBIND_REQUIRED','W06_HOME_RETIRED_NEW_HOME_REQUIRED',\n    'W06_CHECKPOINT_UNAVAILABLE','W06_REQUIRED_AUDIT_UNAVAILABLE',\n}\n\nERROR_MESSAGES.update({\n 'INTERNAL_ERROR':'本次请求未能完成，请保留请求编号交维护者定位。',\n 'ORIGIN_REJECTED':'仅允许从本机产品页面发起请求。',\n 'W06_BATCH_EXPIRED':'本次交互运行有效期已结束，请维护者重新核定并开启新运行。',\n 'W06_BATCH_STOPPED':'当前模型运行已停止，请维护者核对原记录后开启新运行；不要重复提交旧请求。',\n 'W06_CUMULATIVE_BUDGET_EXHAUSTED':'原预算剩余额度不足，当前请求未发送；不会自动追加预算。',\n 'W06_TASK_NOT_ALLOWED':'本次请求与当前登录或任务不一致，请新建任务。',\n 'NETWORK_ERROR':'连接中断，未确认本次结果，请保留当前信息，避免重复发送。'\n})\n\n"
+  ],
+  [
+    21,
+    22,
+    "    return ERROR_MESSAGES.get(code, '本次操作未完成，请保留显示的错误编号交维护者核查。')\n\ndef action_error_payload(exc):\n    code=exc.code if isinstance(exc.code,str) and re.fullmatch('[A-Z][A-Z0-9_]{0,99}',exc.code) else 'INTERNAL_ERROR'\n    payload={'error':code,'message':error_message(code),'reset_session':code in SESSION_RESET_ERRORS,'evidence':{'error_code':code}}\n    if exc.evidence is not None:payload['evidence']=exc.evidence\n    return payload\n"
+  ]
+]

@@ -1,0 +1,123 @@
+{
+  "candidate_sha256": "41ce84c0c95fa9b964168209765d25e95e3afac805383da5cb5585f37e565237",
+  "test": "D8非总部卡字段独立核验",
+  "passed": true,
+  "live_calls": 0,
+  "real_cost": 0,
+  "passed_cases": 5,
+  "required_cases": 5,
+  "non_hq_allowed_fields": [
+    "card_id",
+    "source_file",
+    "source_row",
+    "financial_status"
+  ],
+  "full_model_requests": 10,
+  "cases": [
+    {
+      "case": "store-cards",
+      "passed": true,
+      "source_card_count": 1,
+      "source_card_rows_with_all_three_dates": 1,
+      "recorded_requests": 2,
+      "actual_tool_messages": 1,
+      "tested_destinations": [
+        "bound_service",
+        "ui",
+        "model",
+        "log",
+        "agent_return",
+        "recorded_tool"
+      ],
+      "screened_date_values": 3,
+      "screened_amount_values": 1,
+      "failed_checks": []
+    },
+    {
+      "case": "region-cards",
+      "passed": true,
+      "source_card_count": 1,
+      "source_card_rows_with_all_three_dates": 1,
+      "recorded_requests": 2,
+      "actual_tool_messages": 1,
+      "tested_destinations": [
+        "bound_service",
+        "ui",
+        "model",
+        "log",
+        "agent_return",
+        "recorded_tool"
+      ],
+      "screened_date_values": 3,
+      "screened_amount_values": 1,
+      "failed_checks": []
+    },
+    {
+      "case": "store-empty",
+      "passed": true,
+      "source_card_count": 0,
+      "source_card_rows_with_all_three_dates": 0,
+      "recorded_requests": 2,
+      "actual_tool_messages": 1,
+      "tested_destinations": [
+        "bound_service",
+        "ui",
+        "model",
+        "log",
+        "agent_return",
+        "recorded_tool"
+      ],
+      "screened_date_values": 0,
+      "screened_amount_values": 0,
+      "failed_checks": []
+    },
+    {
+      "case": "hq-control",
+      "passed": true,
+      "source_card_count": 1,
+      "source_card_rows_with_all_three_dates": 1,
+      "recorded_requests": 2,
+      "actual_tool_messages": 1,
+      "tested_destinations": [
+        "bound_service",
+        "ui",
+        "model",
+        "log",
+        "agent_return",
+        "recorded_tool"
+      ],
+      "screened_date_values": null,
+      "screened_amount_values": null,
+      "failed_checks": []
+    },
+    {
+      "case": "executive-denial",
+      "passed": true,
+      "source_card_count": 1,
+      "source_card_rows_with_all_three_dates": 1,
+      "recorded_requests": 2,
+      "actual_tool_messages": 1,
+      "tested_destinations": [
+        "bound_service",
+        "ui",
+        "model",
+        "log",
+        "agent_return",
+        "recorded_tool"
+      ],
+      "screened_date_values": null,
+      "screened_amount_values": null,
+      "failed_checks": []
+    }
+  ],
+  "detail_sha256": "8868f66e501f2ba96320b0b5914db3ba1148d891ff5b44f2247518f4e48e8c2f",
+  "actual_saved_log_runs": 5,
+  "actual_saved_logs_passed": true,
+  "saved_logs_sha256": "c8190c679da1ed6379071d9ce3b8ec5eaec5b9b89ea3e23fd30c1a83627faa0c",
+  "finance_source_rows": 16648,
+  "finance_source_distribution": {
+    "accepted": 16648
+  },
+  "isolated_missing_and_quarantine_status_checks": true,
+  "branch_sha256": "231c9ed6cf2e55bc69f17b1ccc1ee364e70aa98bae72c695cca5a78a6f140fa7"
+}

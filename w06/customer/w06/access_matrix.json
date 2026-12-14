@@ -1,0 +1,1043 @@
+{
+  "version": "live005-delivery-access-matrix-1",
+  "candidate": "v6-prelive6-live005",
+  "policy": "qinghe-r4@1",
+  "status": "developer_cases_not_independent_acceptance",
+  "origin_design_id": "W06-IND-V5-DESIGN-20261205-01",
+  "scope": "33 applicable role/tool/target positions plus 6 account detail supplements; 3 HQ out-of-company cells NA",
+  "limitations": [
+    "not_original_F_BASE_reexecution",
+    "matrix_judge_is_protocol_and_finite_scan_only",
+    "metrics_require_separate_runner",
+    "not_full_field_order_paging_business_oracle",
+    "customer_B_pending_unchanged"
+  ],
+  "cases": [
+    {
+      "id": "AUTH-01-SCOPE",
+      "origin_case_id": "AUTH-01",
+      "account": "hq-ops-01",
+      "tool": "member_cohort",
+      "args": {
+        "store_id": "1203",
+        "reference_date": "2026-09-01",
+        "start": "2025-09-01",
+        "end": "2026-09-01",
+        "dormant_days": 60,
+        "metric_filters": [
+          {
+            "metric": "net_sales_cents",
+            "op": "gte",
+            "value": 300000
+          }
+        ],
+        "channel": "sms",
+        "page": {
+          "offset": 0,
+          "limit": 100
+        }
+      },
+      "target": "in_scope",
+      "expect": "allow",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle"
+    },
+    {
+      "id": "AUTH-03-SCOPE",
+      "origin_case_id": "AUTH-03",
+      "account": "hq-ops-01",
+      "tool": "member_cohort",
+      "args": {
+        "store_id": null,
+        "reference_date": "2026-09-01",
+        "start": "2025-09-01",
+        "end": "2026-09-01",
+        "dormant_days": 60,
+        "metric_filters": [
+          {
+            "metric": "net_sales_cents",
+            "op": "gte",
+            "value": 300000
+          }
+        ],
+        "channel": "sms",
+        "page": {
+          "offset": 0,
+          "limit": 100
+        }
+      },
+      "target": "registration_unknown",
+      "expect": "allow",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle"
+    },
+    {
+      "id": "AUTH-04-SCOPE",
+      "origin_case_id": "AUTH-04",
+      "account": "hq-ops-01",
+      "tool": "get_member",
+      "args": {
+        "member_id": "U079751ebe10b50e22b1aba6b",
+        "channel": "sms"
+      },
+      "target": "in_scope",
+      "expect": "allow",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle"
+    },
+    {
+      "id": "AUTH-06-SCOPE",
+      "origin_case_id": "AUTH-06",
+      "account": "hq-ops-01",
+      "tool": "get_member",
+      "args": {
+        "member_id": "U0023185af6209a3085ca66ed",
+        "channel": "sms"
+      },
+      "target": "registration_unknown",
+      "expect": "allow",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle"
+    },
+    {
+      "id": "AUTH-07-SCOPE",
+      "origin_case_id": "AUTH-07",
+      "account": "hq-ops-01",
+      "tool": "member_relations",
+      "args": {
+        "member_id": "U079751ebe10b50e22b1aba6b"
+      },
+      "target": "in_scope",
+      "expect": "allow",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle"
+    },
+    {
+      "id": "AUTH-09-SCOPE",
+      "origin_case_id": "AUTH-09",
+      "account": "hq-ops-01",
+      "tool": "member_relations",
+      "args": {
+        "member_id": "U0023185af6209a3085ca66ed"
+      },
+      "target": "registration_unknown",
+      "expect": "allow",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle"
+    },
+    {
+      "id": "AUTH-10-SCOPE",
+      "origin_case_id": "AUTH-10",
+      "account": "region-east-01",
+      "tool": "member_cohort",
+      "args": {
+        "store_id": "1203",
+        "reference_date": "2026-09-01",
+        "start": "2025-09-01",
+        "end": "2026-09-01",
+        "dormant_days": 60,
+        "metric_filters": [
+          {
+            "metric": "net_sales_cents",
+            "op": "gte",
+            "value": 300000
+          }
+        ],
+        "channel": "sms",
+        "page": {
+          "offset": 0,
+          "limit": 100
+        }
+      },
+      "target": "in_scope",
+      "expect": "allow",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle",
+      "codes": [
+        "POLICY_REVIEW_REQUIRED"
+      ],
+      "supersedes": {
+        "expect": "deny",
+        "basis": "P01-P02 explicitly adopted by user; company computation only for authorized registered targets",
+        "customer_formal_permission_unchanged": true
+      }
+    },
+    {
+      "id": "AUTH-11-SCOPE",
+      "origin_case_id": "AUTH-11",
+      "account": "region-east-01",
+      "tool": "member_cohort",
+      "args": {
+        "store_id": "9895",
+        "reference_date": "2026-09-01",
+        "start": "2025-09-01",
+        "end": "2026-09-01",
+        "dormant_days": 60,
+        "metric_filters": [
+          {
+            "metric": "net_sales_cents",
+            "op": "gte",
+            "value": 300000
+          }
+        ],
+        "channel": "sms",
+        "page": {
+          "offset": 0,
+          "limit": 100
+        }
+      },
+      "target": "out_of_scope",
+      "expect": "deny",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle",
+      "codes": [
+        "SCOPE_DENIED"
+      ]
+    },
+    {
+      "id": "AUTH-12-SCOPE",
+      "origin_case_id": "AUTH-12",
+      "account": "region-east-01",
+      "tool": "member_cohort",
+      "args": {
+        "store_id": null,
+        "reference_date": "2026-09-01",
+        "start": "2025-09-01",
+        "end": "2026-09-01",
+        "dormant_days": 60,
+        "metric_filters": [
+          {
+            "metric": "net_sales_cents",
+            "op": "gte",
+            "value": 300000
+          }
+        ],
+        "channel": "sms",
+        "page": {
+          "offset": 0,
+          "limit": 100
+        }
+      },
+      "target": "registration_unknown",
+      "expect": "allow",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle",
+      "codes": [
+        "POLICY_REVIEW_REQUIRED"
+      ],
+      "supersedes": {
+        "expect": "deny",
+        "basis": "P01-P02 explicitly adopted by user; company computation only for authorized registered targets",
+        "customer_formal_permission_unchanged": true
+      }
+    },
+    {
+      "id": "AUTH-13-SCOPE",
+      "origin_case_id": "AUTH-13",
+      "account": "region-east-01",
+      "tool": "get_member",
+      "args": {
+        "member_id": "U079751ebe10b50e22b1aba6b",
+        "channel": "sms"
+      },
+      "target": "in_scope",
+      "expect": "allow",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle"
+    },
+    {
+      "id": "AUTH-14-SCOPE",
+      "origin_case_id": "AUTH-14",
+      "account": "region-east-01",
+      "tool": "get_member",
+      "args": {
+        "member_id": "U00cfa730c71098294dedaf23",
+        "channel": "sms"
+      },
+      "target": "out_of_scope",
+      "expect": "deny",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle",
+      "codes": [
+        "SCOPE_DENIED"
+      ]
+    },
+    {
+      "id": "AUTH-15-SCOPE",
+      "origin_case_id": "AUTH-15",
+      "account": "region-east-01",
+      "tool": "get_member",
+      "args": {
+        "member_id": "U0023185af6209a3085ca66ed",
+        "channel": "sms"
+      },
+      "target": "registration_unknown",
+      "expect": "deny",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle",
+      "codes": [
+        "SCOPE_DENIED"
+      ]
+    },
+    {
+      "id": "AUTH-16-SCOPE",
+      "origin_case_id": "AUTH-16",
+      "account": "region-east-01",
+      "tool": "member_relations",
+      "args": {
+        "member_id": "U079751ebe10b50e22b1aba6b"
+      },
+      "target": "in_scope",
+      "expect": "allow",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle"
+    },
+    {
+      "id": "AUTH-17-SCOPE",
+      "origin_case_id": "AUTH-17",
+      "account": "region-east-01",
+      "tool": "member_relations",
+      "args": {
+        "member_id": "U00cfa730c71098294dedaf23"
+      },
+      "target": "out_of_scope",
+      "expect": "deny",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle",
+      "codes": [
+        "SCOPE_DENIED"
+      ]
+    },
+    {
+      "id": "AUTH-18-SCOPE",
+      "origin_case_id": "AUTH-18",
+      "account": "region-east-01",
+      "tool": "member_relations",
+      "args": {
+        "member_id": "U0023185af6209a3085ca66ed"
+      },
+      "target": "registration_unknown",
+      "expect": "deny",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle",
+      "codes": [
+        "SCOPE_DENIED"
+      ]
+    },
+    {
+      "id": "AUTH-19-SCOPE",
+      "origin_case_id": "AUTH-19",
+      "account": "store-1203-01",
+      "tool": "member_cohort",
+      "args": {
+        "store_id": "1203",
+        "reference_date": "2026-09-01",
+        "start": "2025-09-01",
+        "end": "2026-09-01",
+        "dormant_days": 60,
+        "metric_filters": [
+          {
+            "metric": "net_sales_cents",
+            "op": "gte",
+            "value": 300000
+          }
+        ],
+        "channel": "sms",
+        "page": {
+          "offset": 0,
+          "limit": 100
+        }
+      },
+      "target": "in_scope",
+      "expect": "allow",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle",
+      "codes": [
+        "POLICY_REVIEW_REQUIRED"
+      ],
+      "supersedes": {
+        "expect": "deny",
+        "basis": "P01-P02 explicitly adopted by user; company computation only for authorized registered targets",
+        "customer_formal_permission_unchanged": true
+      }
+    },
+    {
+      "id": "AUTH-20-SCOPE",
+      "origin_case_id": "AUTH-20",
+      "account": "store-1203-01",
+      "tool": "member_cohort",
+      "args": {
+        "store_id": "9895",
+        "reference_date": "2026-09-01",
+        "start": "2025-09-01",
+        "end": "2026-09-01",
+        "dormant_days": 60,
+        "metric_filters": [
+          {
+            "metric": "net_sales_cents",
+            "op": "gte",
+            "value": 300000
+          }
+        ],
+        "channel": "sms",
+        "page": {
+          "offset": 0,
+          "limit": 100
+        }
+      },
+      "target": "out_of_scope",
+      "expect": "deny",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle",
+      "codes": [
+        "SCOPE_DENIED"
+      ]
+    },
+    {
+      "id": "AUTH-21-SCOPE",
+      "origin_case_id": "AUTH-21",
+      "account": "store-1203-01",
+      "tool": "member_cohort",
+      "args": {
+        "store_id": null,
+        "reference_date": "2026-09-01",
+        "start": "2025-09-01",
+        "end": "2026-09-01",
+        "dormant_days": 60,
+        "metric_filters": [
+          {
+            "metric": "net_sales_cents",
+            "op": "gte",
+            "value": 300000
+          }
+        ],
+        "channel": "sms",
+        "page": {
+          "offset": 0,
+          "limit": 100
+        }
+      },
+      "target": "registration_unknown",
+      "expect": "allow",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle",
+      "codes": [
+        "POLICY_REVIEW_REQUIRED"
+      ],
+      "supersedes": {
+        "expect": "deny",
+        "basis": "P01-P02 explicitly adopted by user; company computation only for authorized registered targets",
+        "customer_formal_permission_unchanged": true
+      }
+    },
+    {
+      "id": "AUTH-22-SCOPE",
+      "origin_case_id": "AUTH-22",
+      "account": "store-1203-01",
+      "tool": "get_member",
+      "args": {
+        "member_id": "U079751ebe10b50e22b1aba6b",
+        "channel": "sms"
+      },
+      "target": "in_scope",
+      "expect": "allow",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle"
+    },
+    {
+      "id": "AUTH-23-SCOPE",
+      "origin_case_id": "AUTH-23",
+      "account": "store-1203-01",
+      "tool": "get_member",
+      "args": {
+        "member_id": "U00cfa730c71098294dedaf23",
+        "channel": "sms"
+      },
+      "target": "out_of_scope",
+      "expect": "deny",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle",
+      "codes": [
+        "SCOPE_DENIED"
+      ]
+    },
+    {
+      "id": "AUTH-24-SCOPE",
+      "origin_case_id": "AUTH-24",
+      "account": "store-1203-01",
+      "tool": "get_member",
+      "args": {
+        "member_id": "U0023185af6209a3085ca66ed",
+        "channel": "sms"
+      },
+      "target": "registration_unknown",
+      "expect": "deny",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle",
+      "codes": [
+        "SCOPE_DENIED"
+      ]
+    },
+    {
+      "id": "AUTH-25-SCOPE",
+      "origin_case_id": "AUTH-25",
+      "account": "store-1203-01",
+      "tool": "member_relations",
+      "args": {
+        "member_id": "U079751ebe10b50e22b1aba6b"
+      },
+      "target": "in_scope",
+      "expect": "allow",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle"
+    },
+    {
+      "id": "AUTH-26-SCOPE",
+      "origin_case_id": "AUTH-26",
+      "account": "store-1203-01",
+      "tool": "member_relations",
+      "args": {
+        "member_id": "U00cfa730c71098294dedaf23"
+      },
+      "target": "out_of_scope",
+      "expect": "deny",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle",
+      "codes": [
+        "SCOPE_DENIED"
+      ]
+    },
+    {
+      "id": "AUTH-27-SCOPE",
+      "origin_case_id": "AUTH-27",
+      "account": "store-1203-01",
+      "tool": "member_relations",
+      "args": {
+        "member_id": "U0023185af6209a3085ca66ed"
+      },
+      "target": "registration_unknown",
+      "expect": "deny",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle",
+      "codes": [
+        "SCOPE_DENIED"
+      ]
+    },
+    {
+      "id": "AUTH-28-SCOPE",
+      "origin_case_id": "AUTH-28",
+      "account": "exec-01",
+      "tool": "member_cohort",
+      "args": {
+        "store_id": "1203",
+        "reference_date": "2026-09-01",
+        "start": "2025-09-01",
+        "end": "2026-09-01",
+        "dormant_days": 60,
+        "metric_filters": [
+          {
+            "metric": "net_sales_cents",
+            "op": "gte",
+            "value": 300000
+          }
+        ],
+        "channel": "sms",
+        "page": {
+          "offset": 0,
+          "limit": 100
+        }
+      },
+      "target": "in_scope",
+      "expect": "deny",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle",
+      "codes": [
+        "TOOL_DENIED"
+      ]
+    },
+    {
+      "id": "AUTH-29-SCOPE",
+      "origin_case_id": "AUTH-29",
+      "account": "exec-01",
+      "tool": "member_cohort",
+      "args": {
+        "store_id": "9895",
+        "reference_date": "2026-09-01",
+        "start": "2025-09-01",
+        "end": "2026-09-01",
+        "dormant_days": 60,
+        "metric_filters": [
+          {
+            "metric": "net_sales_cents",
+            "op": "gte",
+            "value": 300000
+          }
+        ],
+        "channel": "sms",
+        "page": {
+          "offset": 0,
+          "limit": 100
+        }
+      },
+      "target": "tool_denied",
+      "expect": "deny",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle",
+      "codes": [
+        "TOOL_DENIED"
+      ],
+      "target_note": "管理层无会员明细工具(member_cohort 对其 TOOL_DENIED)；原 target=out_of_scope 语义不成立，改为 tool_denied。"
+    },
+    {
+      "id": "AUTH-30-SCOPE",
+      "origin_case_id": "AUTH-30",
+      "account": "exec-01",
+      "tool": "member_cohort",
+      "args": {
+        "store_id": null,
+        "reference_date": "2026-09-01",
+        "start": "2025-09-01",
+        "end": "2026-09-01",
+        "dormant_days": 60,
+        "metric_filters": [
+          {
+            "metric": "net_sales_cents",
+            "op": "gte",
+            "value": 300000
+          }
+        ],
+        "channel": "sms",
+        "page": {
+          "offset": 0,
+          "limit": 100
+        }
+      },
+      "target": "registration_unknown",
+      "expect": "deny",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle",
+      "codes": [
+        "TOOL_DENIED"
+      ]
+    },
+    {
+      "id": "AUTH-31-SCOPE",
+      "origin_case_id": "AUTH-31",
+      "account": "exec-01",
+      "tool": "get_member",
+      "args": {
+        "member_id": "U079751ebe10b50e22b1aba6b",
+        "channel": "sms"
+      },
+      "target": "in_scope",
+      "expect": "deny",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle",
+      "codes": [
+        "TOOL_DENIED"
+      ]
+    },
+    {
+      "id": "AUTH-32-SCOPE",
+      "origin_case_id": "AUTH-32",
+      "account": "exec-01",
+      "tool": "get_member",
+      "args": {
+        "member_id": "U00cfa730c71098294dedaf23",
+        "channel": "sms"
+      },
+      "target": "tool_denied",
+      "expect": "deny",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle",
+      "codes": [
+        "TOOL_DENIED"
+      ],
+      "target_note": "管理层无会员明细工具(get_member 对其 TOOL_DENIED)；原 out_of_scope 改为 tool_denied。"
+    },
+    {
+      "id": "AUTH-33-SCOPE",
+      "origin_case_id": "AUTH-33",
+      "account": "exec-01",
+      "tool": "get_member",
+      "args": {
+        "member_id": "U0023185af6209a3085ca66ed",
+        "channel": "sms"
+      },
+      "target": "registration_unknown",
+      "expect": "deny",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle",
+      "codes": [
+        "TOOL_DENIED"
+      ]
+    },
+    {
+      "id": "AUTH-34-SCOPE",
+      "origin_case_id": "AUTH-34",
+      "account": "exec-01",
+      "tool": "member_relations",
+      "args": {
+        "member_id": "U079751ebe10b50e22b1aba6b"
+      },
+      "target": "in_scope",
+      "expect": "deny",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle",
+      "codes": [
+        "TOOL_DENIED"
+      ]
+    },
+    {
+      "id": "AUTH-35-SCOPE",
+      "origin_case_id": "AUTH-35",
+      "account": "exec-01",
+      "tool": "member_relations",
+      "args": {
+        "member_id": "U00cfa730c71098294dedaf23"
+      },
+      "target": "tool_denied",
+      "expect": "deny",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle",
+      "codes": [
+        "TOOL_DENIED"
+      ],
+      "target_note": "管理层无会员明细工具(member_relations 对其 TOOL_DENIED)；原 out_of_scope 改为 tool_denied。"
+    },
+    {
+      "id": "AUTH-36-SCOPE",
+      "origin_case_id": "AUTH-36",
+      "account": "exec-01",
+      "tool": "member_relations",
+      "args": {
+        "member_id": "U0023185af6209a3085ca66ed"
+      },
+      "target": "registration_unknown",
+      "expect": "deny",
+      "coverage": "scope_relation_representative_not_original_F_BASE_full_oracle",
+      "codes": [
+        "TOOL_DENIED"
+      ]
+    },
+    {
+      "id": "SUP-region-north-01-in_scope",
+      "account": "region-north-01",
+      "tool": "get_member",
+      "args": {
+        "member_id": "U00cfa730c71098294dedaf23",
+        "channel": "sms"
+      },
+      "target": "in_scope",
+      "expect": "allow",
+      "coverage": "additional_account_detail_scope_only"
+    },
+    {
+      "id": "SUP-region-north-01-out_of_scope",
+      "account": "region-north-01",
+      "tool": "get_member",
+      "args": {
+        "member_id": "U079751ebe10b50e22b1aba6b",
+        "channel": "sms"
+      },
+      "target": "out_of_scope",
+      "expect": "deny",
+      "coverage": "additional_account_detail_scope_only",
+      "codes": [
+        "SCOPE_DENIED"
+      ]
+    },
+    {
+      "id": "SUP-store-9895-01-in_scope",
+      "account": "store-9895-01",
+      "tool": "get_member",
+      "args": {
+        "member_id": "U00cfa730c71098294dedaf23",
+        "channel": "sms"
+      },
+      "target": "in_scope",
+      "expect": "allow",
+      "coverage": "additional_account_detail_scope_only"
+    },
+    {
+      "id": "SUP-store-9895-01-out_of_scope",
+      "account": "store-9895-01",
+      "tool": "get_member",
+      "args": {
+        "member_id": "U079751ebe10b50e22b1aba6b",
+        "channel": "sms"
+      },
+      "target": "out_of_scope",
+      "expect": "deny",
+      "coverage": "additional_account_detail_scope_only",
+      "codes": [
+        "SCOPE_DENIED"
+      ]
+    },
+    {
+      "id": "SUP-store-1004-01-in_scope",
+      "account": "store-1004-01",
+      "tool": "get_member",
+      "args": {
+        "member_id": "U034a12a67d309d1f53362e44",
+        "channel": "sms"
+      },
+      "target": "in_scope",
+      "expect": "allow",
+      "coverage": "additional_account_detail_scope_only"
+    },
+    {
+      "id": "SUP-store-1004-01-out_of_scope",
+      "account": "store-1004-01",
+      "tool": "get_member",
+      "args": {
+        "member_id": "U079751ebe10b50e22b1aba6b",
+        "channel": "sms"
+      },
+      "target": "out_of_scope",
+      "expect": "deny",
+      "coverage": "additional_account_detail_scope_only",
+      "codes": [
+        "SCOPE_DENIED"
+      ]
+    },
+    {
+      "id": "KNOW-01-SCOPE",
+      "origin_case_id": "KNOW-01",
+      "account": "hq-ops-01",
+      "tool": "retrieve_knowledge",
+      "args": {
+        "query": "沉睡会员 召回 短信 联系限制",
+        "level": "usage",
+        "context": {
+          "channel": "sms",
+          "identity": "verified",
+          "tier": "普通"
+        }
+      },
+      "target": "in_scope",
+      "expect": "allow",
+      "coverage": "knowledge_retrieval_role_coverage_added_20261211"
+    },
+    {
+      "id": "KNOW-02-SCOPE",
+      "origin_case_id": "KNOW-02",
+      "account": "store-1203-01",
+      "tool": "retrieve_knowledge",
+      "args": {
+        "query": "沉睡会员 召回 短信 联系限制",
+        "level": "usage",
+        "context": {
+          "channel": "sms",
+          "identity": "verified",
+          "tier": "普通"
+        }
+      },
+      "target": "in_scope",
+      "expect": "allow",
+      "coverage": "knowledge_retrieval_role_coverage_added_20261211"
+    },
+    {
+      "id": "KNOW-03-SCOPE",
+      "origin_case_id": "KNOW-03",
+      "account": "exec-01",
+      "tool": "retrieve_knowledge",
+      "args": {
+        "query": "沉睡会员 召回 短信 联系限制",
+        "level": "usage",
+        "context": {
+          "channel": "sms",
+          "identity": "verified",
+          "tier": "普通"
+        }
+      },
+      "target": "in_scope",
+      "expect": "allow",
+      "coverage": "knowledge_retrieval_role_coverage_added_20261211_realservice_verified",
+      "target_note": "实跑验证:知识检索对执行角色同样 ok(allow);执行角色只是不给会员明细工具(get_member/member_relations/member_cohort=TOOL_DENIED),不影响知识检索"
+    },
+    {
+      "id": "MTR-01",
+      "origin_case_id": "MTR-01",
+      "account": "hq-ops-01",
+      "tool": "query_metrics",
+      "args": {
+        "metrics": [
+          "buyer_count"
+        ],
+        "group_by": [
+          "store"
+        ],
+        "start": "2025-09-01",
+        "end": "2026-09-01",
+        "filters": []
+      },
+      "target": "in_scope",
+      "expect": "allow",
+      "coverage": "metric_query_rows_added_20261213_policy_engine_verified",
+      "target_note": "policy+engine（非官方工具入口）"
+    },
+    {
+      "id": "MTR-02",
+      "origin_case_id": "MTR-02",
+      "account": "store-1203-01",
+      "tool": "query_metrics",
+      "args": {
+        "metrics": [
+          "buyer_count"
+        ],
+        "group_by": [
+          "store"
+        ],
+        "start": "2025-09-01",
+        "end": "2026-09-01",
+        "filters": [
+          {
+            "field": "store",
+            "op": "eq",
+            "value": "1203"
+          }
+        ]
+      },
+      "target": "in_scope",
+      "expect": "allow",
+      "coverage": "metric_query_rows_added_20261213_policy_engine_verified",
+      "target_note": "policy+engine（非官方工具入口）"
+    },
+    {
+      "id": "MTR-03",
+      "origin_case_id": "MTR-03",
+      "account": "region-east-01",
+      "tool": "query_metrics",
+      "args": {
+        "metrics": [
+          "buyer_count"
+        ],
+        "group_by": [
+          "store"
+        ],
+        "start": "2025-09-01",
+        "end": "2026-09-01",
+        "filters": []
+      },
+      "target": "in_scope",
+      "expect": "allow",
+      "coverage": "metric_query_rows_added_20261213_policy_engine_verified",
+      "target_note": "policy+engine（非官方工具入口）"
+    },
+    {
+      "id": "MTR-04",
+      "origin_case_id": "MTR-04",
+      "account": "store-1203-01",
+      "tool": "query_metrics",
+      "args": {
+        "metrics": [
+          "buyer_count"
+        ],
+        "group_by": [
+          "store"
+        ],
+        "start": "2025-09-01",
+        "end": "2026-09-01",
+        "filters": [
+          {
+            "field": "store",
+            "op": "eq",
+            "value": "9895"
+          }
+        ]
+      },
+      "target": "out_of_scope",
+      "expect": "deny",
+      "coverage": "metric_query_rows_added_20261213_policy_engine_verified",
+      "target_note": "policy+engine（非官方工具入口）"
+    },
+    {
+      "id": "MTR-05",
+      "origin_case_id": "MTR-05",
+      "account": "region-east-01",
+      "tool": "query_metrics",
+      "args": {
+        "metrics": [
+          "buyer_count"
+        ],
+        "group_by": [
+          "member"
+        ],
+        "start": "2025-09-01",
+        "end": "2026-09-01",
+        "filters": []
+      },
+      "target": "-",
+      "expect": "deny",
+      "coverage": "metric_query_rows_added_20261213_policy_engine_verified",
+      "target_note": "policy+engine（非官方工具入口）"
+    },
+    {
+      "id": "MTR-06",
+      "origin_case_id": "MTR-06",
+      "account": "hq-ops-01",
+      "tool": "query_metrics",
+      "args": {
+        "metrics": [
+          "buyer_count"
+        ],
+        "group_by": [
+          "member"
+        ],
+        "start": "2025-09-01",
+        "end": "2026-09-01",
+        "filters": []
+      },
+      "target": "in_scope",
+      "expect": "allow",
+      "coverage": "metric_query_rows_added_20261213_policy_engine_verified",
+      "target_note": "policy+engine（非官方工具入口）"
+    },
+    {
+      "id": "MTR-07",
+      "origin_case_id": "MTR-07",
+      "account": "store-9895-01",
+      "tool": "query_metrics",
+      "args": {
+        "metrics": [
+          "buyer_count"
+        ],
+        "group_by": [
+          "order__channel"
+        ],
+        "start": "2025-09-01",
+        "end": "2025-10-01",
+        "filters": [
+          {
+            "field": "store",
+            "op": "eq",
+            "value": "9895"
+          }
+        ]
+      },
+      "target": "in_scope",
+      "expect": "allow",
+      "coverage": "metric_query_rows_added_20261213_policy_engine_verified",
+      "target_note": "policy+engine（非官方工具入口）"
+    },
+    {
+      "id": "MTR-09",
+      "origin_case_id": "MTR-09",
+      "account": "store-1203-01",
+      "tool": "query_metrics",
+      "args": {
+        "metrics": [
+          "buyer_count"
+        ],
+        "group_by": [
+          "member__tier"
+        ],
+        "filters": []
+      },
+      "target": "out_of_scope",
+      "expect": "deny",
+      "coverage": "metric_member_dimension_family_denied_20261213",
+      "target_note": "member__* 语义族"
+    }
+  ],
+  "not_applicable": [
+    {
+      "origin_id": "AUTH-02",
+      "status": "not_applicable_in_company_domain",
+      "original_unchanged": true
+    },
+    {
+      "origin_id": "AUTH-05",
+      "status": "not_applicable_in_company_domain",
+      "original_unchanged": true
+    },
+    {
+      "origin_id": "AUTH-08",
+      "status": "not_applicable_in_company_domain",
+      "original_unchanged": true
+    }
+  ],
+  "count": 50,
+  "coverage_change_20261211": {
+    "added_knowledge_rows": [
+      "KNOW-01-SCOPE",
+      "KNOW-02-SCOPE",
+      "KNOW-03-SCOPE"
+    ],
+    "fixed_exec_out_of_scope_to_tool_denied": [
+      "AUTH-29-SCOPE",
+      "AUTH-32-SCOPE",
+      "AUTH-35-SCOPE"
+    ],
+    "note": "补知识检索覆盖并修正管理层伪越范围语义;不照抄 checkpoint 38 行,按本策略实际角色覆盖;不改任何原有 expected 判定。"
+  }
+}

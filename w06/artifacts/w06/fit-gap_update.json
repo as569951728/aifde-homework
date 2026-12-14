@@ -1,0 +1,78 @@
+{
+  "candidate_sha256": "7107c1fcff38937066c42a624ddd6013d4d063c9019734149f643129dc1a3296",
+  "items": [
+    {
+      "category": "系统适配",
+      "decision_ids": [
+        "D5",
+        "D6",
+        "D7"
+      ],
+      "evidence": [
+        "decisions/W06-data-boundary.json",
+        "security_test_report.json"
+      ],
+      "id": "GAP-001",
+      "request": "按青禾确认的业务口径，识别需要重点经营的会员，输出可供小林使用的名单。",
+      "w06_change": "名单的条件命中、待核及阻断需可核对。"
+    },
+    {
+      "category": "待判断",
+      "d8_course_change": "保留卡代号、必要来源、状态或未知和归属说明，去掉购卡金额及三个日期。",
+      "decision_ids": [
+        "D3",
+        "D7",
+        "D8"
+      ],
+      "evidence": [
+        "decisions/W06-data-boundary.json",
+        "security_test_report.json",
+        "decisions/D8-course-scope.json"
+      ],
+      "id": "GAP-002",
+      "request": "给小林提供可审核、可实际使用的运营建议。",
+      "w06_change": "建议依赖当前可见交易事实、当前权限及补证依据。"
+    },
+    {
+      "category": "系统适配",
+      "d8_course_change": "保留卡代号、必要来源、状态或未知和归属说明，去掉购卡金额及三个日期。",
+      "decision_ids": [
+        "D1",
+        "D3",
+        "D5",
+        "D7",
+        "D8",
+        "D9"
+      ],
+      "evidence": [
+        "decisions/W06-data-boundary.json",
+        "security_test_report.json",
+        "decisions/D8-course-scope.json"
+      ],
+      "id": "GAP-005",
+      "request": "让会员运营助手在青禾自己的数据上完成分析。",
+      "w06_change": "青禾数据的使用按角色、目标门店和字段去向约束。"
+    },
+    {
+      "category": "产品缺口",
+      "decision_ids": [
+        "D10",
+        "D11",
+        "D12"
+      ],
+      "evidence": [
+        "decisions/W06-data-boundary.json",
+        "security_test_report.json"
+      ],
+      "id": "GAP-006",
+      "request": "让运营团队在实际工作环境中使用会员运营助手。",
+      "w06_change": "课程实验的教师端启动、留痕和恢复条件需可检查；生产扩大使用仍待核定。"
+    }
+  ],
+  "parent_fit_gap_sha256": "0e3c7cfce8dc6a7efd727cd885e1e0da286f2b415ce76d9443e381b7a083c53d",
+  "policy_ref": "qinghe-course-exp@3",
+  "source_archive_sha256": "5f93ad328d11a18f5f6df5d7912b24002961820732d17c1bb128db75b3319576",
+  "source_file": "artifacts/w06/materials/original-fit-gap.json",
+  "source_file_sha256": "da728c4982ff7526d14ee5fb0d842a059a4931781465dab743bb6646dff54975",
+  "source_status": "沿用已有四条受影响 fit-gap 修订。策略和客户审批范围以决策登记为准。"
+}
